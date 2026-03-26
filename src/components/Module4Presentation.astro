@@ -1,0 +1,703 @@
+---
+// Module 4 — Presentation Mode (fullscreen, keyboard-navigable)
+---
+
+<!-- Trigger button -->
+<button id="open-pres4" class="pres-open-btn" aria-label="פתח מצב הצגה">
+  מצב הצגה
+</button>
+
+<!-- ══════════════════════════════════════════════
+     Fullscreen overlay
+══════════════════════════════════════════════ -->
+<div id="m4-pres" class="pres-overlay" hidden aria-modal="true" role="dialog">
+
+  <!-- Close -->
+  <button class="pres-close" id="pres4-close" aria-label="סגור">✕</button>
+
+  <!-- Slide counter -->
+  <div class="pres-counter" id="pres4-counter">1 / 8</div>
+
+  <!-- Dot navigation -->
+  <div class="pres-dots" id="pres4-dots">
+    <button class="dot-btn4 active" data-slide4="0" aria-label="שקופית 1"></button>
+    <button class="dot-btn4" data-slide4="1" aria-label="שקופית 2"></button>
+    <button class="dot-btn4" data-slide4="2" aria-label="שקופית 3"></button>
+    <button class="dot-btn4" data-slide4="3" aria-label="שקופית 4"></button>
+    <button class="dot-btn4" data-slide4="4" aria-label="שקופית 5"></button>
+    <button class="dot-btn4" data-slide4="5" aria-label="שקופית 6"></button>
+    <button class="dot-btn4" data-slide4="6" aria-label="שקופית 7"></button>
+    <button class="dot-btn4" data-slide4="7" aria-label="שקופית 8"></button>
+  </div>
+
+  <!-- Prev/Next -->
+  <button class="pres-prev" id="pres4-prev" aria-label="שקופית קודמת">‹</button>
+  <button class="pres-next" id="pres4-next" aria-label="שקופית הבאה">›</button>
+
+  <!-- ─── SLIDES ─── -->
+  <div class="pres-stage" id="pres4-stage">
+
+    <!-- ─ Slide 0: Title ─ -->
+    <div class="slide slide-title active" data-slide="0">
+      <div class="slide-title-content">
+        <span class="pres-badge">מודול 4</span>
+        <h1>סוגי גבולות</h1>
+        <p class="pres-subtitle">שלושה סוגים — שלושה עולמות שונים</p>
+        <p class="pres-hint">השתמשו במקשי החצים ← → לניווט</p>
+      </div>
+      <!-- Decorative mini diagrams of all 3 boundary types -->
+      <svg class="title-deco-svg" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Divergent mini -->
+        <rect x="0" y="50" width="55" height="70" fill="#8B4513" opacity="0.9"/>
+        <rect x="45" y="50" width="10" height="70" fill="#CC2200"/>
+        <rect x="55" y="50" width="55" height="70" fill="#8B4513" opacity="0.9"/>
+        <text x="57" y="42" fill="white" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">מתרחק</text>
+        <!-- Convergent mini -->
+        <polygon points="120,50 175,50 175,120 120,120 140,100" fill="#8B4513" opacity="0.9"/>
+        <polygon points="100,60 120,60 150,120 120,120" fill="#2a5a8a"/>
+        <polygon points="145,50 170,50 157,25" fill="#CC2200"/>
+        <text x="145" y="42" fill="white" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">מתכנס</text>
+        <!-- Transform mini -->
+        <rect x="200" y="50" width="100" height="30" fill="#8B4513" opacity="0.9"/>
+        <rect x="200" y="90" width="100" height="30" fill="#5a3010" opacity="0.9"/>
+        <path d="M 200,80 L 230,77 L 260,83 L 300,80" stroke="#FFD700" stroke-width="2" fill="none"/>
+        <text x="250" y="42" fill="white" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">אורכי</text>
+      </svg>
+    </div>
+
+    <!-- ─ Slide 1: Overview ─ -->
+    <div class="slide" data-slide="1">
+      <h2 class="s-title">שלושה סוגי גבולות</h2>
+      <div class="overview-grid">
+
+        <div class="overview-card ov-divergent">
+          <div class="ov-icon">↔</div>
+          <h3>מתרחק</h3>
+          <p>שני לוחות מתרחקים זה מזה — מגמה עולה ממלאת את הפרצה</p>
+          <div class="ov-tag">רכסי אמצע האוקיינוס</div>
+        </div>
+
+        <div class="overview-card ov-convergent">
+          <div class="ov-icon">↕</div>
+          <h3>מתכנס</h3>
+          <p>שני לוחות מתנגשים — אחד שוקע מתחת לשני (סובדוקציה)</p>
+          <div class="ov-tag">הרי געש, תעלות עמוקות</div>
+        </div>
+
+        <div class="overview-card ov-transform">
+          <div class="ov-icon">⇄</div>
+          <h3>אורכי</h3>
+          <p>שני לוחות חולקים זה לצד זה בכיוונים מנוגדים</p>
+          <div class="ov-tag">רעידות אדמה חזקות</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ─ Slide 2: Divergent ─ -->
+    <div class="slide" data-slide="2">
+      <h2 class="s-title">גבול מתרחק</h2>
+      <div class="slide-two-col">
+        <div class="slide-svg-wrap">
+          <img src="/divergentplate.jpg" alt="גבול מתרחק — שני לוחות מתרחקים זה מזה"
+               style="width:100%;max-width:504px;display:block;border-radius:8px;"/>
+        </div>
+        <div class="slide-text-side">
+          <ul class="pres-fact-list">
+            <li>שני לוחות נעים <strong>הרחק</strong> זה מזה</li>
+            <li>מגמה עולה ממלאת את הפרצה</li>
+            <li>נוצרת קרקעית ים חדשה (Seafloor Spreading)</li>
+          </ul>
+          <div class="pres-examples-box">
+            <strong>דוגמאות:</strong>
+            <ul>
+              <li>רכס אמצע האוקיינוס האטלנטי</li>
+              <li>בקע מזרח אפריקה (East African Rift)</li>
+              <li>איסלנד — גבול מתרחק על היבשה!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 3: Convergent ─ -->
+    <div class="slide" data-slide="3">
+      <h2 class="s-title">גבול מתכנס</h2>
+      <div class="slide-two-col">
+        <div class="slide-svg-wrap">
+          <img src="/convergentplate.jpg" alt="גבול מתכנס — לוח אוקייני שוקע מתחת ללוח יבשתי"
+               style="width:100%;max-width:504px;display:block;border-radius:8px;"/>
+        </div>
+        <div class="slide-text-side">
+          <ul class="pres-fact-list">
+            <li>לוח אוקייני שוקע מתחת ללוח יבשתי</li>
+            <li>תעלה עמוקה נוצרת בנקודת הצלילה</li>
+            <li>מגמה עולה ויוצרת הרי געש</li>
+          </ul>
+          <div class="pres-examples-box">
+            <strong>דוגמאות:</strong>
+            <ul>
+              <li>הרי האנדים — לוח נאסקה + לוח ד. אמריקה</li>
+              <li>הרי האימלאיה — שני לוחות יבשתיים</li>
+              <li>תעלת יפן — Mariana Trench</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 4: Transform ─ -->
+    <div class="slide" data-slide="4">
+      <h2 class="s-title">גבול אורכי (Transform)</h2>
+      <div class="slide-two-col">
+        <div class="slide-svg-wrap">
+          <img src="/transformplate1.jpg" alt="גבול אורכי — שני לוחות חולקים זה לצד זה"
+               style="width:100%;max-width:504px;display:block;border-radius:8px;"/>
+        </div>
+        <div class="slide-text-side">
+          <ul class="pres-fact-list">
+            <li>שני לוחות חולקים זה לצד זה</li>
+            <li>אין יצירה או הרס של קרקעית</li>
+            <li>חיכוך עצום → רעידות אדמה חזקות</li>
+          </ul>
+          <div class="pres-examples-box">
+            <strong>דוגמה מפורסמת:</strong>
+            <ul>
+              <li>שבר סן אנדריאס — קליפורניה, ארה"ב</li>
+              <li>שבר ים המלח — ישראל ואזורנו</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 5: Dead Sea Transform ─ -->
+    <div class="slide" data-slide="5">
+      <h2 class="s-title">שבר ים המלח</h2>
+      <div class="slide-two-col">
+        <div class="slide-svg-wrap">
+          <img src="/arabafricanplate.jpg"
+               alt="מפה של לוח ערב, לוח אפריקה ושבר ים המלח"
+               style="width:100%;max-width:312px;display:block;border-radius:8px;"/>
+        </div>
+        <div class="slide-text-side">
+          <ul class="pres-fact-list">
+            <li>גבול <strong>אורכי</strong> בין לוח ערב ולוח אפריקה</li>
+            <li>לוח ערב נע צפון-מזרחה</li>
+            <li>ים המלח, כנרת, ועמק הירדן — כולם על השבר</li>
+            <li>מקור רעידות האדמה בישראל</li>
+          </ul>
+          <div class="pres-highlight-box">
+            הבקע הסורי-אפריקאי הוא אחד מקווי השבר הגדולים בעולם — ממוצב לאורך ישראל, לבנון, וסוריה כולה!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 6: Why Earthquakes? ─ -->
+    <div class="slide" data-slide="6">
+      <h2 class="s-title">מדוע רעידות אדמה?</h2>
+      <div class="eq-layout">
+        <div class="eq-main-text">
+          <p class="pres-lead-text">בגבולות לוחות, הסלעים <strong>לוחצים זה על זה</strong> בעצמה אדירה. לאט לאט מצטבר מתח — עד שהסלע נשבר בבת-אחת. רעידה זו היא <strong>רעידת האדמה!</strong></p>
+        </div>
+        <div class="eq-cards">
+          <div class="eq-card">
+            <div class="eq-card-icon">↔</div>
+            <h4>מתרחק</h4>
+            <p>רעידות בינוניות — המגמה העולה מפצלת את הסלע</p>
+          </div>
+          <div class="eq-card eq-card-strong">
+            <div class="eq-card-icon">⬇</div>
+            <h4>מתכנס</h4>
+            <p>רעידות חזקות מאוד — הסלע הצולל יוצר לחץ עצום</p>
+          </div>
+          <div class="eq-card eq-card-strongest">
+            <div class="eq-card-icon">⇄</div>
+            <h4>אורכי</h4>
+            <p>רעידות חזקות ביותר — החיכוך לאורך הגבול מצטבר לאורך שנים</p>
+          </div>
+        </div>
+        <div class="pres-highlight-box">
+          שבר סן אנדריאס ושבר ים המלח — שניהם גבולות אורכיים — ידועים ברעידות אדמה הרסניות
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 7: Summary ─ -->
+    <div class="slide" data-slide="7">
+      <h2 class="s-title">סיכום — שלושה עולמות</h2>
+      <div class="summary-table-wrap">
+        <table class="summary-table" dir="rtl">
+          <thead>
+            <tr>
+              <th>סוג גבול</th>
+              <th>תנועה</th>
+              <th>מה נוצר</th>
+              <th>דוגמה</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-div">
+              <td><strong>מתרחק</strong></td>
+              <td>הלוחות מתרחקים</td>
+              <td>רכסי אמצע האוקיינוס, בקעות</td>
+              <td>רכס האטלנטי, איסלנד</td>
+            </tr>
+            <tr class="row-conv">
+              <td><strong>מתכנס</strong></td>
+              <td>לוח שוקע מתחת לשני</td>
+              <td>תעלות עמוקות, הרי גובה, הרי געש</td>
+              <td>אנדים, אימלאיה, יפן</td>
+            </tr>
+            <tr class="row-trans">
+              <td><strong>אורכי</strong></td>
+              <td>לוחות חולקים זה לצד זה</td>
+              <td>רעידות אדמה חזקות</td>
+              <td>סן אנדריאס, שבר ים המלח</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pres-end-note">כל גבול — סיפור שונה, כוחות שונים, ותוצאות שונות לחלוטין!</p>
+    </div>
+
+  </div><!-- /pres-stage -->
+
+</div><!-- /m4-pres -->
+
+<script>
+  // ── Module 4 Presentation ──
+  const overlay4    = document.getElementById('m4-pres') as HTMLElement;
+  const openBtn4    = document.getElementById('open-pres4') as HTMLButtonElement;
+  const closeBtn4   = document.getElementById('pres4-close') as HTMLButtonElement;
+  const prevBtn4    = document.getElementById('pres4-prev') as HTMLButtonElement;
+  const nextBtn4    = document.getElementById('pres4-next') as HTMLButtonElement;
+  const counter4    = document.getElementById('pres4-counter') as HTMLElement;
+  const stage4      = document.getElementById('pres4-stage') as HTMLElement;
+  const dotBtns4    = document.querySelectorAll<HTMLButtonElement>('.dot-btn4');
+  const slides4     = stage4.querySelectorAll<HTMLElement>('.slide');
+  const TOTAL4      = slides4.length;
+  let current4      = 0;
+
+  function goTo4(n: number) {
+    slides4[current4].classList.remove('active');
+    dotBtns4[current4].classList.remove('active');
+    current4 = Math.max(0, Math.min(TOTAL4 - 1, n));
+    slides4[current4].classList.add('active');
+    dotBtns4[current4].classList.add('active');
+    counter4.textContent = `${current4 + 1} / ${TOTAL4}`;
+    prevBtn4.style.visibility = current4 === 0 ? 'hidden' : 'visible';
+    nextBtn4.style.visibility = current4 === TOTAL4 - 1 ? 'hidden' : 'visible';
+  }
+
+  openBtn4.addEventListener('click', () => {
+    overlay4.hidden = false;
+    document.body.style.overflow = 'hidden';
+    goTo4(0);
+  });
+
+  closeBtn4.addEventListener('click', () => {
+    overlay4.hidden = true;
+    document.body.style.overflow = '';
+  });
+
+  prevBtn4.addEventListener('click', () => goTo4(current4 - 1));
+  nextBtn4.addEventListener('click', () => goTo4(current4 + 1));
+
+  dotBtns4.forEach((dot, i) => {
+    dot.addEventListener('click', () => goTo4(i));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay4.hidden) return;
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowDown')  goTo4(current4 + 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp')    goTo4(current4 - 1);
+    if (e.key === 'Escape') { overlay4.hidden = true; document.body.style.overflow = ''; }
+  });
+
+  // Init
+  goTo4(0);
+</script>
+
+<style>
+/* ── Presentation Overlay (shared pattern) ── */
+.pres-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: background 0.2s;
+}
+.pres-open-btn:hover { background: rgba(74,179,232,0.1); }
+
+.pres-overlay {
+  position: fixed;
+  inset: 0;
+  background: #050e1a;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.pres-overlay[hidden] { display: none; }
+
+.pres-close {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: 1.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.pres-close:hover { background: rgba(255,255,255,0.1); }
+
+.pres-counter {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pres-dots {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot-btn4 {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--color-muted);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+.dot-btn4.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.pres-prev,
+.pres-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  font-size: 2rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.pres-prev:hover,
+.pres-next:hover { background: rgba(255,255,255,0.15); }
+.pres-prev { right: 1rem; }
+.pres-next { left: 1rem; }
+
+/* ── Stage & slides ── */
+.pres-stage {
+  width: 100%;
+  max-width: 980px;
+  padding: 1.5rem 2.5rem;
+  overflow: hidden;
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+.slide {
+  display: none;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  animation: fadeIn4 0.35s ease;
+}
+.slide.active { display: flex; }
+
+@keyframes fadeIn4 {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Slide elements ── */
+.pres-badge {
+  display: inline-block;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.slide-title { align-items: center; text-align: center; }
+.slide-title-content { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+
+.slide-title h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.pres-subtitle {
+  font-size: 1.44rem;
+  color: var(--color-muted);
+}
+
+.pres-hint {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.5rem;
+}
+
+.title-deco-svg {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 1rem;
+  opacity: 0.85;
+}
+
+.s-title {
+  font-size: clamp(1.68rem, 3.6vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+/* Overview slide */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  .pres-stage { padding: 1.5rem 2.5rem; }
+}
+
+.overview-card {
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ov-divergent  { border-color: var(--color-accent);        background: rgba(74,179,232,0.07); }
+.ov-convergent { border-color: var(--color-asthenosphere);  background: rgba(232,119,34,0.07); }
+.ov-transform  { border-color: #FFD700;                     background: rgba(255,215,0,0.05); }
+
+.ov-icon { font-size: 2rem; }
+
+.overview-card h3 {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.overview-card p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.ov-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: rgba(74,179,232,0.1);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  display: inline-block;
+}
+
+/* Two-column slide layout */
+.slide-two-col {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .slide-two-col { grid-template-columns: 1fr; }
+}
+
+.pres-fact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.pres-fact-list li {
+  padding-right: 1rem;
+  border-right: 3px solid var(--color-accent);
+  font-size: 1.14rem;
+  color: var(--color-muted);
+  padding: 0.35rem 0.75rem;
+  line-height: 1.5;
+}
+
+.pres-fact-list li strong { color: var(--color-text); }
+
+.pres-examples-box {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1.06rem;
+  color: var(--color-muted);
+}
+
+.pres-examples-box strong { color: var(--color-text); display: block; margin-bottom: 0.4rem; }
+
+.pres-examples-box ul {
+  padding-right: 1rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pres-highlight-box {
+  background: rgba(232,119,34,0.1);
+  border: 1px solid #E87722;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1.08rem;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-top: 0.75rem;
+}
+
+.pres-lead-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+.pres-lead-text strong { color: var(--color-text); }
+
+/* Earthquake slide */
+.eq-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.eq-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .eq-cards { grid-template-columns: 1fr; }
+}
+
+.eq-card {
+  border-radius: 8px;
+  border: 1px solid var(--color-ocean);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.eq-card-strong   { border-color: var(--color-asthenosphere); background: rgba(232,119,34,0.06); }
+.eq-card-strongest { border-color: #FFD700;                    background: rgba(255,215,0,0.05); }
+
+.eq-card-icon { font-size: 1.5rem; }
+
+.eq-card h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.eq-card p {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+/* Summary table */
+.summary-table-wrap {
+  overflow-x: auto;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-family: var(--font-main);
+}
+
+.summary-table th {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  padding: 0.6rem 0.75rem;
+  text-align: right;
+  font-size: 0.88rem;
+}
+
+.summary-table td {
+  padding: 0.55rem 0.75rem;
+  color: var(--color-muted);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-align: right;
+}
+
+.summary-table td:first-child { color: var(--color-text); }
+
+.row-div  td { border-right: 3px solid var(--color-accent); }
+.row-conv td { border-right: 3px solid var(--color-asthenosphere); }
+.row-trans td { border-right: 3px solid #FFD700; }
+
+.pres-end-note {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-muted);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+</style>

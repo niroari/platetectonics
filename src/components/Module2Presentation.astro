@@ -1,0 +1,1008 @@
+---
+// Module 2 — Presentation Mode (fullscreen, keyboard-navigable)
+---
+
+<!-- Trigger button (rendered in study page) -->
+<button id="open-pres2" class="pres-open-btn" aria-label="פתח מצב הצגה">
+  🖥️ מצב הצגה
+</button>
+
+<!-- ══════════════════════════════════════════════
+     Fullscreen overlay
+══════════════════════════════════════════════ -->
+<div id="m2-pres" class="pres-overlay" hidden aria-modal="true" role="dialog">
+
+  <!-- Close -->
+  <button class="pres-close" id="pres2-close" aria-label="סגור">✕</button>
+
+  <!-- Slide counter -->
+  <div class="pres-counter" id="pres2-counter">1 / 8</div>
+
+  <!-- ─── SLIDES ─── -->
+  <div class="pres-stage" id="pres2-stage">
+
+    <!-- ─ Slide 0: Title ─ -->
+    <div class="slide slide-title active" data-slide="0">
+      <div class="slide-title-content">
+        <span class="pres-badge">מודול 2</span>
+        <h1>הלוחות הטקטוניים</h1>
+        <p class="pres-subtitle">הליתוספרה ואיך היא נשברת ללוחות</p>
+        <p class="pres-hint">השתמשו במקשי החצים ← → לניווט</p>
+      </div>
+      <!-- decorative mini plate map -->
+      <svg class="title-map" viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+        <rect width="360" height="180" fill="#050e1a" rx="8"/>
+        <path d="M 0,35 L 68,35 L 70,75 L 56,100 L 35,139 L 0,139 Z" fill="#0a3a6a" opacity="0.8"/>
+        <path d="M 0,10 L 45,10 L 45,35 L 68,35 L 70,75 L 96,79 L 108,76 L 109,140 L 89,140 L 80,80 L 72,74 L 56,40 L 0,35 Z" fill="#1a4a2a" opacity="0.8"/>
+        <path d="M 108,76 L 158,73 L 163,140 L 108,140 Z" fill="#5a3a00" opacity="0.8"/>
+        <path d="M 155,30 L 170,10 L 230,7 L 322,17 L 330,35 L 322,54 L 300,64 L 277,50 L 277,35 L 235,25 L 206,50 L 216,52 L 216,53 L 190,54 L 173,54 L 155,30 Z" fill="#3a1a5a" opacity="0.8"/>
+        <path d="M 155,53 L 173,54 L 190,54 L 216,53 L 223,52 L 231,76 L 231,119 L 216,133 L 185,136 L 158,124 L 155,90 Z" fill="#5a2a00" opacity="0.8"/>
+        <path d="M 216,53 L 223,52 L 236,65 L 236,78 L 224,79 L 216,70 Z" fill="#9a4a10" opacity="0.9"/>
+        <path d="M 236,65 L 277,50 L 330,55 L 350,90 L 350,155 L 288,155 L 278,143 L 270,130 L 278,100 L 272,83 L 236,78 Z" fill="#005a5a" opacity="0.8"/>
+        <path d="M 0,139 L 360,139 L 360,180 L 0,180 Z" fill="#1a3a4a" opacity="0.8"/>
+        <circle cx="217" cy="59" r="2" fill="#FFD700"/>
+      </svg>
+    </div>
+
+    <!-- ─ Slide 1: What are tectonic plates? ─ -->
+    <div class="slide slide-concept-intro" data-slide="1">
+      <div class="concept-intro-content">
+        <h2>מה הם לוחות טקטוניים?</h2>
+        <p class="pres-lead-text">הליתוספרה — הקליפה הקשיחה של כדור הארץ — אינה שלמה. היא נשברת לכ-<strong>15 לוחות גדולים</strong> ועוד כ-50 לוחות קטנים יותר.</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <span class="cc-icon">🪨</span>
+            <strong>ליתוספרה</strong>
+            <span>קליפה קשיחה, ~100 ק"מ עובי</span>
+          </div>
+          <div class="concept-card">
+            <span class="cc-icon">🌊</span>
+            <strong>אסתנוספרה</strong>
+            <span>מצע גמיש שהלוחות שוחים עליו</span>
+          </div>
+          <div class="concept-card">
+            <span class="cc-icon">🔄</span>
+            <strong>זרמי הסעה</strong>
+            <span>מניעים את הלוחות לאט</span>
+          </div>
+          <div class="concept-card">
+            <span class="cc-icon">⏱️</span>
+            <strong>2–10 ס"מ/שנה</strong>
+            <span>קצב התנועה — כמו ציפורנייך</span>
+          </div>
+        </div>
+        <p class="pres-note">💡 הלוחות הם החתיכות של פאזל הפני-כדור-הארץ — והן בתנועה מתמדת!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 2: World plate map ─ -->
+    <div class="slide slide-map" data-slide="2">
+      <div class="slide-map-layout">
+        <div class="map-img-side">
+          <h2>מפת הלוחות הטקטוניים</h2>
+          <img src="/mapformudule2.jpg" alt="מפת הלוחות הטקטוניים" style="width:100%; border-radius:8px; display:block;" />
+        </div>
+        <div class="map-list-side">
+          <h3>הלוחות הגדולים:</h3>
+          <ol class="plate-list">
+            <li>האוקיינוס השקט</li>
+            <li>אמריקה הצפונית</li>
+            <li>אירופה-אסיה</li>
+            <li>אפריקה</li>
+            <li>אנטארקטיקה</li>
+            <li>אוסטרליה</li>
+            <li>אמריקה הדרומית</li>
+            <li>ערב</li>
+            <li>נזקה</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 3: Largest plates ─ -->
+    <div class="slide slide-sizes" data-slide="3">
+      <h2>הלוחות הגדולים — לפי גודל</h2>
+      <div class="size-bars">
+        <div class="size-row">
+          <span class="size-name">האוקיינוס השקט</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:100%; background:#0a3a6a;"></div>
+            <span class="size-num">103 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">אמריקה הצפונית</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:74%; background:#1a4a2a;"></div>
+            <span class="size-num">76 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">אירופה-אסיה</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:66%; background:#3a1a5a;"></div>
+            <span class="size-num">68 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">אפריקה</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:59%; background:#5a2a00;"></div>
+            <span class="size-num">61 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">אנטארקטיקה</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:59%; background:#1a3a4a;"></div>
+            <span class="size-num">61 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">אוסטרליה</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:46%; background:#005a5a;"></div>
+            <span class="size-num">47 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">אמריקה הדרומית</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:43%; background:#5a3a00;"></div>
+            <span class="size-num">44 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">נזקה</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:15%; background:#0a2a5a;"></div>
+            <span class="size-num">15.6 מ' קמ"ר</span>
+          </div>
+        </div>
+        <div class="size-row">
+          <span class="size-name">ערב</span>
+          <div class="size-bar-wrap">
+            <div class="size-bar" style="width:5%; background:#9a4a10;"></div>
+            <span class="size-num">5 מ' קמ"ר</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 4: Arabian plate focus ─ -->
+    <div class="slide slide-arabian" data-slide="4">
+      <div class="arabian-layout">
+        <div class="arabian-map-side">
+          <h2>לוח ערב וישראל</h2>
+          <img src="/arabafricanplate.jpg"
+               alt="מפה של לוח ערב, לוח אפריקה ושבר ים המלח"
+               style="width:100%; max-width:384px; border-radius:8px; display:block;"/>
+        </div>
+        <div class="arabian-info-side">
+          <div class="pres-stats">
+            <div class="pres-stat"><span>שטח</span><strong>5 מיליון קמ"ר</strong></div>
+            <div class="pres-stat"><span>תנועה</span><strong>2–3 ס"מ/שנה צפון-מזרח</strong></div>
+          </div>
+          <div class="key-facts">
+            <div class="key-fact">
+              <span class="kf-icon">🌍</span>
+              <p>לוח ערב נע לכיוון צפון-מזרח ביחס ללוח אפריקה</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">💥</span>
+              <p><strong>שבר ים המלח</strong> — הגבול בין לוח ערב ללוח אפריקה — עובר דרך ישראל</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">🏠</span>
+              <p>שבר זה הוא הסיבה לרעידות האדמה בישראל, ירדן וסוריה</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">🌋</span>
+              <p>הבקע הסורי-אפריקאי מתחיל מים סוף ועולה עד תורכיה</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 5: How fast? ─ -->
+    <div class="slide slide-speed" data-slide="5">
+      <div class="speed-content">
+        <h2>כמה מהר הלוחות זזים?</h2>
+        <div class="speed-compare">
+          <div class="speed-card slow">
+            <div class="speed-icon">🐢</div>
+            <strong>האיטיים</strong>
+            <span>2–3 ס"מ/שנה</span>
+            <span class="speed-example">לוח ערב, לוח אירופה-אסיה</span>
+          </div>
+          <div class="speed-card medium">
+            <div class="speed-icon">👆</div>
+            <strong>השוואה</strong>
+            <span>כמו גידול ציפורן</span>
+            <span class="speed-example">~3 ס"מ לשנה</span>
+          </div>
+          <div class="speed-card fast">
+            <div class="speed-icon">🚀</div>
+            <strong>המהירים</strong>
+            <span>7–10 ס"מ/שנה</span>
+            <span class="speed-example">אוסטרליה, האוקיינוס השקט</span>
+          </div>
+        </div>
+        <div class="speed-timeline">
+          <h3>על פני זמן:</h3>
+          <div class="timeline-items">
+            <div class="ti"><span class="ti-time">שנה</span><span class="ti-dist">~5 ס"מ</span></div>
+            <div class="ti"><span class="ti-time">100 שנה</span><span class="ti-dist">5 מטר</span></div>
+            <div class="ti"><span class="ti-time">מיליון שנה</span><span class="ti-dist">50 ק"מ</span></div>
+            <div class="ti"><span class="ti-time">100 מיליון שנה</span><span class="ti-dist">5,000 ק"מ!</span></div>
+          </div>
+        </div>
+        <p class="pres-note">💡 לפני 250 מיליון שנה כל היבשות היו מחוברות ליבשת-על אחת — פנגיאה!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 6: Nazca subduction ─ -->
+    <div class="slide slide-nazca" data-slide="6">
+      <div class="nazca-layout">
+        <div class="nazca-text">
+          <h2>לוח נזקה — סובדוקציה</h2>
+          <p class="pres-lead-text">לוח נזקה האוקייני שוקע מתחת ללוח אמריקה הדרומית היבשתי — תהליך הנקרא <strong>סובדוקציה</strong>.</p>
+          <div class="key-facts">
+            <div class="key-fact">
+              <span class="kf-icon">⬇️</span>
+              <p>לוח כבד (אוקייני) שוקע מתחת ללוח קל יותר (יבשתי)</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">⛰️</span>
+              <p>הסלע הנדחס יוצר את <strong>הרי האנדים</strong> — הרכס הארוך בעולם!</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">🌋</span>
+              <p>חגורת אש — סובדוקציה יוצרת רעידות אדמה והרי געש</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">📏</span>
+              <p>לוח נזקה נע מזרחה ב-7 ס"מ לשנה</p>
+            </div>
+          </div>
+        </div>
+        <div class="nazca-svg-side">
+          <img src="/sunduction.jpg"
+               alt="חתך רוחב של סובדוקציה — לוח נזקה שוקע מתחת לאמריקה הדרומית"
+               style="width:100%; max-width:384px; border-radius:8px; display:block;"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 7: Summary ─ -->
+    <div class="slide slide-summary" data-slide="7">
+      <h2>סיכום — מה למדנו?</h2>
+      <div class="summary-grid">
+        <div class="sum-item" style="--lc:#4ab3e8">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>ליתוספרה נשברת ללוחות</strong>
+            <span>כ-15 לוחות גדולים + ~50 קטנים</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#E87722">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>זרמי הסעה מניעים</strong>
+            <span>החום הפנימי מניע את הלוחות</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#0a3a6a">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>לוח האוקיינוס השקט</strong>
+            <span>הגדול בעולם — 103 מיליון קמ"ר</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#9a4a10">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>לוח ערב ושבר ים המלח</strong>
+            <span>סיבת רעידות האדמה בישראל</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#005a5a">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>לוח אוסטרליה — המהיר ביותר</strong>
+            <span>7 ס"מ צפונה מדי שנה</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#0a2a5a">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>סובדוקציה (לוח נזקה)</strong>
+            <span>יוצרת הרי אנדים ורעידות אדמה</span>
+          </div>
+        </div>
+      </div>
+      <a href="/quiz/2" class="pres-quiz-btn">לחידון מודול 2 ←</a>
+    </div>
+
+  </div><!-- /pres-stage -->
+
+  <!-- Navigation -->
+  <nav class="pres-nav">
+    <button class="pres-arrow" id="pres2-prev" aria-label="שקופית קודמת">→</button>
+    <div class="pres-dots" id="pres2-dots">
+      <button class="dot-btn2 active" data-target="0" aria-label="שקופית 1"></button>
+      <button class="dot-btn2" data-target="1" aria-label="שקופית 2"></button>
+      <button class="dot-btn2" data-target="2" aria-label="שקופית 3"></button>
+      <button class="dot-btn2" data-target="3" aria-label="שקופית 4"></button>
+      <button class="dot-btn2" data-target="4" aria-label="שקופית 5"></button>
+      <button class="dot-btn2" data-target="5" aria-label="שקופית 6"></button>
+      <button class="dot-btn2" data-target="6" aria-label="שקופית 7"></button>
+      <button class="dot-btn2" data-target="7" aria-label="שקופית 8"></button>
+    </div>
+    <button class="pres-arrow" id="pres2-next" aria-label="שקופית הבאה">←</button>
+  </nav>
+
+</div><!-- /pres-overlay -->
+
+<script>
+  const overlay2  = document.getElementById('m2-pres')!;
+  const openBtn2  = document.getElementById('open-pres2')!;
+  const closeBtn2 = document.getElementById('pres2-close')!;
+  const prevBtn2  = document.getElementById('pres2-prev')!;
+  const nextBtn2  = document.getElementById('pres2-next')!;
+  const counter2  = document.getElementById('pres2-counter')!;
+  const dotBtns2  = document.querySelectorAll('.dot-btn2');
+  const slides2   = document.querySelectorAll<HTMLElement>('#m2-pres .slide');
+  const TOTAL2    = slides2.length;
+  let current2    = 0;
+
+  function goTo2(n: number) {
+    slides2[current2].classList.remove('active');
+    dotBtns2[current2].classList.remove('active');
+    current2 = Math.max(0, Math.min(TOTAL2 - 1, n));
+    slides2[current2].classList.add('active');
+    dotBtns2[current2].classList.add('active');
+    counter2.textContent = `${current2 + 1} / ${TOTAL2}`;
+    (prevBtn2 as HTMLButtonElement).disabled = current2 === 0;
+    (nextBtn2 as HTMLButtonElement).disabled = current2 === TOTAL2 - 1;
+  }
+
+  function open2() {
+    overlay2.hidden = false;
+    document.body.style.overflow = 'hidden';
+    goTo2(0);
+    overlay2.focus();
+  }
+
+  function close2() {
+    overlay2.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  openBtn2.addEventListener('click', open2);
+  closeBtn2.addEventListener('click', close2);
+  prevBtn2.addEventListener('click', () => goTo2(current2 - 1));
+  nextBtn2.addEventListener('click', () => goTo2(current2 + 1));
+
+  dotBtns2.forEach((btn, i) => {
+    btn.addEventListener('click', () => goTo2(i));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay2.hidden) return;
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowDown')  goTo2(current2 + 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp')    goTo2(current2 - 1);
+    if (e.key === 'Escape') close2();
+  });
+
+  // init state
+  (prevBtn2 as HTMLButtonElement).disabled = true;
+</script>
+
+<style>
+/* ── Open button ── */
+.pres-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 0.5rem;
+}
+.pres-open-btn:hover { background: #1e4a72; }
+
+/* ── Overlay ── */
+.pres-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #07111c;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.pres-overlay[hidden] { display: none; }
+
+/* ── Close & Counter ── */
+.pres-close {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  background: transparent;
+  border: 1px solid #334;
+  color: var(--color-muted);
+  border-radius: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s, border-color 0.2s;
+}
+.pres-close:hover { color: white; border-color: white; }
+
+.pres-counter {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* ── Stage ── */
+.pres-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Slides ── */
+.slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 2.5rem 2.5rem 0.5rem;
+  animation: fadeIn2 0.35s ease;
+}
+
+.slide.active { display: flex; }
+
+@keyframes fadeIn2 {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Title Slide ── */
+.slide-title {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.slide-title-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pres-badge {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+}
+
+.slide-title h1 {
+  font-size: clamp(3rem, 7.2vw, 5.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.pres-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--color-muted);
+}
+
+.pres-hint {
+  font-size: 0.85rem;
+  color: #334;
+  margin-top: 0.5rem;
+}
+
+.title-map {
+  width: min(340px, 65vw);
+  opacity: 0.85;
+}
+
+/* ── Concept Intro Slide ── */
+.slide-concept-intro {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.concept-intro-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.concept-intro-content h2 {
+  font-size: clamp(1.92rem, 4.2vw, 3rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.pres-lead-text {
+  font-size: clamp(1.14rem, 2.16vw, 1.44rem);
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.pres-lead-text strong { color: var(--color-text); }
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 700px) {
+  .concept-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.concept-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.cc-icon { font-size: 1.8rem; }
+
+.concept-card strong {
+  font-size: 1.14rem;
+  color: var(--color-accent);
+}
+
+.concept-card span {
+  font-size: 0.98rem;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.pres-note {
+  font-size: 1.08rem;
+  color: var(--color-muted);
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+
+/* ── Map Slide ── */
+.slide-map { flex-direction: column; gap: 1rem; }
+
+.slide-map-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  flex: 1;
+}
+
+.slide-map-layout h2 {
+  font-size: clamp(1.44rem, 3vw, 2.16rem);
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.map-svg-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.map-list-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 180px;
+}
+
+.map-list-side h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.plate-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.plate-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.02rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.pdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Size Bars Slide ── */
+.slide-sizes {
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.slide-sizes h2 {
+  font-size: clamp(1.68rem, 3.6vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.size-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+
+.size-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.size-name {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.size-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.size-bar {
+  height: 22px;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.size-num {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+/* ── Arabian Slide ── */
+.slide-arabian { flex-direction: column; gap: 0.5rem; }
+
+.arabian-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  flex: 1;
+}
+
+.arabian-map-side h2 {
+  font-size: clamp(1.56rem, 3vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.arabian-info-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+
+.pres-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pres-stat {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.pres-stat span { color: var(--color-muted); font-size: 0.75rem; }
+.pres-stat strong { color: var(--color-text); }
+
+.key-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.key-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  border-right: 3px solid var(--color-ocean);
+}
+
+.kf-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+.key-fact p {
+  font-size: 1.06rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.key-fact p strong { color: var(--color-text); }
+
+/* ── Speed Slide ── */
+.slide-speed { flex-direction: column; justify-content: center; }
+
+.speed-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.speed-content h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.64rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.speed-compare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.speed-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.speed-icon { font-size: 2rem; }
+.speed-card strong { font-size: 1.2rem; color: var(--color-text); }
+.speed-card span { font-size: 1.08rem; color: var(--color-accent); font-weight: 700; }
+.speed-example { font-size: 0.78rem !important; color: var(--color-muted) !important; font-weight: 400 !important; }
+
+.speed-timeline h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.ti {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.ti-time { font-size: 0.78rem; color: var(--color-muted); }
+.ti-dist { font-size: 0.95rem; font-weight: 800; color: var(--color-text); }
+
+/* ── Nazca Slide ── */
+.slide-nazca { flex-direction: column; }
+
+.nazca-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  flex: 1;
+}
+
+.nazca-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nazca-text h2 {
+  font-size: clamp(1.56rem, 3vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.nazca-svg-side {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2rem;
+}
+
+/* ── Summary Slide ── */
+.slide-summary {
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.slide-summary h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.64rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.sum-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  border-right: 3px solid var(--lc, #4ab3e8);
+}
+
+.sum-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lc, #4ab3e8);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.sum-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sum-item strong {
+  font-size: 1.14rem;
+  color: var(--color-text);
+}
+
+.sum-item span {
+  font-size: 0.98rem;
+  color: var(--color-muted);
+}
+
+.pres-quiz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-accent);
+  color: #0d1b2a;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: opacity 0.2s;
+}
+
+.pres-quiz-btn:hover { opacity: 0.85; }
+
+/* ── Navigation ── */
+.pres-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #1a2a3a;
+}
+
+.pres-arrow {
+  background: transparent;
+  border: 1px solid #334;
+  color: var(--color-muted);
+  border-radius: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.pres-arrow:hover:not(:disabled) { color: white; border-color: white; }
+.pres-arrow:disabled { opacity: 0.3; cursor: default; }
+
+.pres-dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot-btn2 {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #334;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  padding: 0;
+}
+
+.dot-btn2.active {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+</style>

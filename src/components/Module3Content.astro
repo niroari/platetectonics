@@ -1,0 +1,629 @@
+---
+// Module 3 — מה מניע את הלוחות? (What drives the plates?)
+---
+
+<div class="m3">
+
+  <!-- ── Intro ── -->
+  <p class="m3-lead">
+    החום האדיר מגרעין כדור הארץ עולה דרך המעטה ויוצר <strong>זרמי הסעה</strong> — מחזורי חום ענקיים של חומר עולה ושוקע.
+    זרמים אלו גוררים את הלוחות הטקטוניים כמו חגורת הובלה אטית ועצומה.
+    בלי חום הגרעין — אין זרמי הסעה, ואין תנועת לוחות.
+  </p>
+
+  <!-- ── SVG Convection Animation ── -->
+  <div class="m3-conv-section">
+    <h2 class="m3-section-title">זרמי הסעה במעטה</h2>
+
+    <div class="conv-scene">
+      <svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" class="conv-svg" aria-label="זרמי הסעה במעטה כדור הארץ" role="img">
+
+        <defs>
+          <!-- Asthenosphere gradient: brighter at bottom, darker at top -->
+          <linearGradient id="astheno-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#b05510"/>
+            <stop offset="100%" stop-color="#E87722"/>
+          </linearGradient>
+
+          <!-- Arrowhead markers -->
+          <marker id="arrow-conv" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 Z" fill="white"/>
+          </marker>
+          <marker id="arrow-conv-l" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 Z" fill="white"/>
+          </marker>
+        </defs>
+
+        <!-- Bottom band: Core heat source (y=295-340) -->
+        <rect x="0" y="295" width="600" height="45" fill="#CC2200"/>
+        <text x="300" y="322" text-anchor="middle" fill="white"
+              font-size="13" font-weight="700" font-family="Heebo, sans-serif">מקור חום — גרעין</text>
+
+        <!-- Middle region: Asthenosphere/mantle (y=60-295) -->
+        <rect x="0" y="60" width="600" height="235" fill="url(#astheno-grad)"/>
+
+        <!-- Top band: Lithosphere (y=0-60) -->
+        <rect x="0" y="0" width="600" height="60" fill="#8B4513"/>
+        <text x="300" y="36" text-anchor="middle" fill="white"
+              font-size="13" font-weight="700" font-family="Heebo, sans-serif">ליתוספרה</text>
+
+        <!-- ── Left Convection Cell loop outline ── -->
+        <!-- Full elliptical loop: rise left (x=100), spread top, sink right (x=200), return bottom -->
+        <path d="M 100,285 C 100,200 100,120 100,75 C 133,65 167,65 200,75 C 200,120 200,200 200,285 C 167,300 133,300 100,285"
+              stroke="#FFD700" stroke-width="2" stroke-dasharray="8,6" fill="none" opacity="0.7"/>
+
+        <!-- ── Right Convection Cell loop outline ── -->
+        <path d="M 400,285 C 400,200 400,120 400,75 C 433,65 467,65 500,75 C 500,120 500,200 500,285 C 467,300 433,300 400,285"
+              stroke="#FFD700" stroke-width="2" stroke-dasharray="8,6" fill="none" opacity="0.7"/>
+
+        <!-- ── Labels: Left cell ── -->
+        <text x="72" y="185" text-anchor="middle" fill="white"
+              font-size="11" font-weight="700" font-family="Heebo, sans-serif"
+              transform="rotate(-90 72 185)">עולה (חם)</text>
+        <text x="226" y="185" text-anchor="middle" fill="#c8d8e8"
+              font-size="11" font-family="Heebo, sans-serif"
+              transform="rotate(90 226 185)">שוקע (קר)</text>
+        <text x="150" y="58" text-anchor="middle" fill="white"
+              font-size="10" font-family="Heebo, sans-serif">מתפשט</text>
+
+        <!-- ── Labels: Right cell ── -->
+        <text x="372" y="185" text-anchor="middle" fill="white"
+              font-size="11" font-weight="700" font-family="Heebo, sans-serif"
+              transform="rotate(-90 372 185)">עולה (חם)</text>
+        <text x="526" y="185" text-anchor="middle" fill="#c8d8e8"
+              font-size="11" font-family="Heebo, sans-serif"
+              transform="rotate(90 526 185)">שוקע (קר)</text>
+        <text x="450" y="58" text-anchor="middle" fill="white"
+              font-size="10" font-family="Heebo, sans-serif">מתפשט</text>
+
+        <!-- ── Plate arrows at top ── -->
+        <!-- Left cell: plates diverge — left plate moves left, right plate moves right -->
+        <path d="M 120,30 L 60,30" fill="none" stroke="white" stroke-width="3"
+              marker-end="url(#arrow-conv)"/>
+        <path d="M 180,30 L 240,30" fill="none" stroke="white" stroke-width="3"
+              marker-end="url(#arrow-conv-l)"/>
+        <text x="150" y="20" text-anchor="middle" fill="white"
+              font-size="10" font-weight="700" font-family="Heebo, sans-serif">הלוחות נפרדים</text>
+
+        <!-- Right cell: plates diverge -->
+        <path d="M 420,30 L 360,30" fill="none" stroke="white" stroke-width="3"
+              marker-end="url(#arrow-conv)"/>
+        <path d="M 480,30 L 540,30" fill="none" stroke="white" stroke-width="3"
+              marker-end="url(#arrow-conv-l)"/>
+        <text x="450" y="20" text-anchor="middle" fill="white"
+              font-size="10" font-weight="700" font-family="Heebo, sans-serif">הלוחות נפרדים</text>
+
+        <!-- Divider between the two cells -->
+        <line x1="300" y1="60" x2="300" y2="295" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- "מעטה/אסתנוספרה" label -->
+        <text x="300" y="180" text-anchor="middle" fill="rgba(255,255,255,0.5)"
+              font-size="13" font-family="Heebo, sans-serif">מעטה — אסתנוספרה</text>
+      </svg>
+
+      <!-- Animated dots overlay -->
+      <div class="conv-dots-container">
+        <!-- Left cell: 3 dots -->
+        <div class="cdot cdot-left" style="animation-delay: 0s"></div>
+        <div class="cdot cdot-left" style="animation-delay: 1.8s"></div>
+        <div class="cdot cdot-left" style="animation-delay: 3.6s"></div>
+        <!-- Right cell: 3 dots -->
+        <div class="cdot cdot-right" style="animation-delay: 0.6s"></div>
+        <div class="cdot cdot-right" style="animation-delay: 2.4s"></div>
+        <div class="cdot cdot-right" style="animation-delay: 4.2s"></div>
+      </div>
+    </div>
+
+    <p class="conv-caption">
+      שוקע חזרה &nbsp;←&nbsp; מתקרר &nbsp;←&nbsp; 🔵 מתפשט בחלק העליון &nbsp;←&nbsp; 🔴 חומר חם עולה מהגרעין
+    </p>
+  </div>
+
+  <!-- ── Boiling Pot Analogy ── -->
+  <div class="m3-analogy-section">
+    <h2 class="m3-section-title">האנלוגיה: סיר רותח</h2>
+    <div class="analogy-cards">
+
+      <div class="analogy-card pot-card">
+        <div class="analogy-emoji-big">🍲</div>
+        <h3>מים בסיר רותח</h3>
+        <ol class="analogy-steps">
+          <li>חום מהאש מחמם את המים מלמטה</li>
+          <li>מים חמים עולים לחלק העליון</li>
+          <li>מתפשטים לצדדים ומתקררים</li>
+          <li>מים קרים שוקעים בחזרה</li>
+          <li>המחזור חוזר ללא הרף</li>
+        </ol>
+      </div>
+
+      <div class="analogy-divider">
+        <span>≈</span>
+        <span class="analogy-div-text">כמו</span>
+      </div>
+
+      <div class="analogy-card earth-card">
+        <div class="analogy-emoji-big">🌍</div>
+        <h3>לוחות טקטוניים</h3>
+        <ol class="analogy-steps">
+          <li>חום מהגרעין מחמם את המעטה מלמטה</li>
+          <li>חומר חם עולה דרך האסתנוספרה</li>
+          <li>מתפשט ודוחף את הלוחות לצדדים</li>
+          <li>מתקרר ושוקע חזרה לעומק</li>
+          <li>המחזור נמשך מיליארדי שנים!</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Speed Reference Box ── -->
+  <div class="m3-speed-box">
+    <h2 class="m3-section-title">כמה מהר זזים הלוחות?</h2>
+
+    <div class="speed-hero">
+      <span class="speed-number">3</span>
+      <span class="speed-unit">ס"מ לשנה</span>
+      <span class="speed-eq">= קצב גידול של ציפורן! 💅</span>
+    </div>
+
+    <div class="speed-compare-grid">
+      <div class="speed-item">
+        <span class="speed-icon">💅</span>
+        <div class="speed-details">
+          <strong>ציפורן</strong>
+          <span>3 ס"מ לשנה</span>
+        </div>
+      </div>
+      <div class="speed-item">
+        <span class="speed-icon">🌍</span>
+        <div class="speed-details">
+          <strong>הלוח הממוצע</strong>
+          <span>2–5 ס"מ לשנה</span>
+        </div>
+      </div>
+      <div class="speed-item speed-item-fast">
+        <span class="speed-icon">🚀</span>
+        <div class="speed-details">
+          <strong>לוח אוסטרליה</strong>
+          <span>7 ס"מ לשנה</span>
+          <span class="speed-badge">המהיר ביותר!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="speed-math-box">
+      <p class="speed-math-title">חישוב מדהים:</p>
+      <p class="speed-math">3 ס"מ × 100,000,000 שנה = <strong>3,000 ק"מ!</strong></p>
+      <p class="speed-math-note">זה מסביר כיצד יבשות שהיו מחוברות הפכו לרחוקות כל כך</p>
+    </div>
+  </div>
+
+  <!-- ── גלה בעצמך ── -->
+  <div class="m3-discover">
+    <h2 class="discover-title">🔍 גלה בעצמך</h2>
+    <p class="discover-subtitle">לחצו על השאלה כדי לגלות את התשובה</p>
+
+    <div class="discover-questions">
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">א</span>
+          <span>מה גורם לזרמי הסעה במעטה?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            חום מהגרעין מחמם את חומר המעטה מלמטה. החומר החם פחות צפוף ועולה למעלה.
+            כשהוא מגיע לחלק העליון, הוא מתקרר, נהיה צפוף יותר ושוקע חזרה.
+            זה יוצר <strong>מחזור מתמיד</strong>.
+          </p>
+        </div>
+      </details>
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">ב</span>
+          <span>למה הלוחות זזים לכיוונים שונים?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            זרמי ההסעה בחלקים שונים של המעטה נעים בכיוונים שונים — כמו זרמים בים.
+            כל לוח <strong>נגרר בכיוון הזרם שמתחתיו</strong>.
+          </p>
+        </div>
+      </details>
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">ג</span>
+          <span>אם הלוחות זזים 3 ס"מ לשנה, כמה זזו ב-100 מיליון שנה?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            3 ס"מ × 100,000,000 = 3,000,000 מטר = <strong>3,000 ק"מ!</strong>
+            זה מסביר איך יבשות שהיו פעם מחוברות הפכו לרחוקות כל כך.
+          </p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+</div>
+
+<style>
+/* ── Module 3 Wrapper ── */
+.m3 {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.m3-lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.m3-section-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+/* ── Convection Section ── */
+.m3-conv-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.conv-scene {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.conv-svg {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+
+/* ── Animated dots container ── */
+.conv-dots-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cdot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #CC2200;
+  top: 0;
+  left: 0;
+}
+
+.cdot-left {
+  offset-path: path('M 100,285 C 100,200 100,120 100,75 C 133,65 167,65 200,75 C 200,120 200,200 200,285 C 167,300 133,300 100,285');
+  animation: conv-move-left 5.4s linear infinite;
+}
+
+.cdot-right {
+  offset-path: path('M 400,285 C 400,200 400,120 400,75 C 433,65 467,65 500,75 C 500,120 500,200 500,285 C 467,300 433,300 400,285');
+  animation: conv-move-right 5.4s linear infinite;
+}
+
+@keyframes conv-move-left {
+  0%   { offset-distance: 0%;   background: #CC2200; opacity: 0.5; }
+  5%   { opacity: 1; }
+  25%  { background: #E87722; }
+  50%  { offset-distance: 50%;  background: #4ab3e8; }
+  75%  { background: #E87722; }
+  95%  { opacity: 1; }
+  100% { offset-distance: 100%; background: #CC2200; opacity: 0.5; }
+}
+
+@keyframes conv-move-right {
+  0%   { offset-distance: 0%;   background: #CC2200; opacity: 0.5; }
+  5%   { opacity: 1; }
+  25%  { background: #E87722; }
+  50%  { offset-distance: 50%;  background: #4ab3e8; }
+  75%  { background: #E87722; }
+  95%  { opacity: 1; }
+  100% { offset-distance: 100%; background: #CC2200; opacity: 0.5; }
+}
+
+/* Scale dots with SVG viewport (SVG is 600 wide, dots are in pixel space) */
+/* The SVG scales responsively; dots use offset-path in SVG coordinates via the CSS path */
+
+.conv-caption {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ── Analogy Section ── */
+.m3-analogy-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.analogy-cards {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 620px) {
+  .analogy-cards { grid-template-columns: 1fr; }
+  .analogy-divider { transform: rotate(90deg); }
+}
+
+.analogy-card {
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pot-card   { background: rgba(26, 58, 92, 0.3); border: 1px solid var(--color-ocean); }
+.earth-card { background: rgba(232, 119, 34, 0.1); border: 1px solid #E87722; }
+
+.analogy-emoji-big {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.analogy-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.analogy-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  counter-reset: step;
+}
+
+.analogy-steps li {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.analogy-steps li::before {
+  counter-increment: step;
+  content: counter(step) ".";
+  color: var(--color-accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  min-width: 1.2rem;
+}
+
+.analogy-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--color-muted);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.analogy-div-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── Speed Box ── */
+.m3-speed-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.speed-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.speed-number {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.speed-unit {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.speed-eq {
+  font-size: 1rem;
+  color: var(--color-muted);
+  margin-right: 0.5rem;
+}
+
+.speed-compare-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.speed-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.speed-item-fast {
+  border: 1px solid var(--color-asthenosphere);
+  background: rgba(232, 119, 34, 0.08);
+}
+
+.speed-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+.speed-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.speed-details strong { color: var(--color-text); font-size: 0.95rem; }
+.speed-details span   { color: var(--color-muted); font-size: 0.88rem; }
+
+.speed-badge {
+  display: inline-block;
+  background: var(--color-asthenosphere);
+  color: #1a1a1a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  margin-top: 0.15rem;
+}
+
+.speed-math-box {
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.speed-math-title {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+
+.speed-math {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.35rem;
+}
+
+.speed-math strong { color: var(--color-accent); }
+
+.speed-math-note {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+/* ── גלה בעצמך ── */
+.m3-discover {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.discover-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+.discover-subtitle {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.discover-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.discover-item {
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.discover-item:hover { border-color: var(--color-accent); }
+.discover-item[open] { border-color: var(--color-accent); }
+
+.discover-item summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.97rem;
+  user-select: none;
+}
+
+.discover-item summary::-webkit-details-marker { display: none; }
+
+.q-num {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.q-arrow {
+  margin-right: auto;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  transition: transform 0.25s;
+}
+
+.discover-item[open] .q-arrow { transform: rotate(180deg); }
+
+.discover-answer {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--color-ocean);
+  padding-top: 1rem;
+}
+
+.discover-answer p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.discover-answer strong { color: var(--color-text); }
+</style>

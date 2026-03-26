@@ -1,0 +1,791 @@
+---
+// Module 1 — Presentation Mode (fullscreen, keyboard-navigable)
+---
+
+<!-- Trigger button (rendered in study page) -->
+<button id="open-presentation" class="pres-open-btn" aria-label="פתח מצב הצגה">
+  🖥️ מצב הצגה
+</button>
+
+<!-- ══════════════════════════════════════════════
+     Fullscreen overlay
+══════════════════════════════════════════════ -->
+<div id="m1-pres" class="pres-overlay" hidden aria-modal="true" role="dialog">
+
+  <!-- Close -->
+  <button class="pres-close" id="pres-close" aria-label="סגור">✕</button>
+
+  <!-- Slide counter -->
+  <div class="pres-counter" id="pres-counter">1 / 7</div>
+
+  <!-- ─── SLIDES ─── -->
+  <div class="pres-stage" id="pres-stage">
+
+    <!-- ─ Slide 0: Title ─ -->
+    <div class="slide slide-title active" data-slide="0">
+      <div class="slide-title-content">
+        <span class="pres-badge">מודול 1</span>
+        <h1>מבנה כדור הארץ</h1>
+        <p class="pres-subtitle">שכבות, ליתוספרה ואסתנוספרה</p>
+        <p class="pres-hint">השתמשו במקשי החצים ← → לניווט</p>
+      </div>
+      <!-- decorative mini SVG -->
+      <svg class="title-earth" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 15,120 A 95,95 0 0,1 205,120 L 185,120 A 75,75 0 0,0 35,120 Z" fill="#8B4513"/>
+        <path d="M 35,120 A 75,75 0 0,1 185,120 L 145,120 A 35,35 0 0,0 75,120 Z" fill="#E87722"/>
+        <path d="M 75,120 A 35,35 0 0,1 145,120 L 127,120 A 17,17 0 0,0 93,120 Z" fill="#CC2200"/>
+        <path d="M 93,120 A 17,17 0 0,1 127,120 Z" fill="#FFD700"/>
+        <line x1="10" y1="120" x2="210" y2="120" stroke="#334" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- ─ Slide 1: Overview ─ -->
+    <div class="slide slide-overview" data-slide="1">
+      <div class="overview-text">
+        <h2>כדור הארץ — חתך רוחב</h2>
+        <p>כדור הארץ בנוי מ-4 שכבות עיקריות, כל אחת בעלת חומר, טמפרטורה ומצב צבירה ייחודיים.</p>
+        <ul class="overview-list">
+          <li><span class="dot" style="background:#8B4513"></span>ליתוספרה וקליפה</li>
+          <li><span class="dot" style="background:#E87722"></span>מעטה ואסתנוספרה</li>
+          <li><span class="dot" style="background:#CC2200"></span>גרעין חיצוני (נוזלי)</li>
+          <li><span class="dot" style="background:#FFD700"></span>גרעין פנימי (מוצק)</li>
+        </ul>
+      </div>
+      <div class="pres-earth" data-highlight="">
+        <svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg">
+          <path class="el" data-layer="mantle"      d="M 65,265 A 185,185 0 0,1 435,265 L 340,265 A 90,90 0 0,0 160,265 Z" fill="#E87722"/>
+          <path class="el" data-layer="outer-core"  d="M 160,265 A 90,90 0 0,1 340,265 L 295,265 A 45,45 0 0,0 205,265 Z"   fill="#CC2200"/>
+          <path class="el" data-layer="inner-core"  d="M 205,265 A 45,45 0 0,1 295,265 Z"                                   fill="#FFD700"/>
+          <path class="el" data-layer="lithosphere" d="M 45,265 A 205,205 0 0,1 455,265 L 435,265 A 185,185 0 0,0 65,265 Z" fill="#8B4513"/>
+          <line x1="40" y1="265" x2="460" y2="265" stroke="#334" stroke-width="1.5"/>
+          <text x="250" y="244" text-anchor="middle" fill="#1a1a1a" font-size="11" font-weight="800" font-family="Heebo,sans-serif">גרעין פנימי</text>
+          <text x="250" y="207" text-anchor="middle" fill="white"   font-size="12" font-weight="700" font-family="Heebo,sans-serif">גרעין חיצוני</text>
+          <text x="250" y="128" text-anchor="middle" fill="white"   font-size="14" font-weight="700" font-family="Heebo,sans-serif">מעטה</text>
+          <text x="250" y="147" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11" font-family="Heebo,sans-serif">(אסתנוספרה)</text>
+          <line x1="399" y1="140" x2="438" y2="100" stroke="#c8906a" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="442" y="97" fill="#c8906a" font-size="12" font-weight="700" font-family="Heebo,sans-serif">ליתוספרה</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ─ Slide 2: Lithosphere ─ -->
+    <div class="slide slide-layer" data-slide="2" data-layer="lithosphere">
+      <div class="pres-earth" data-highlight="lithosphere">
+        <svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg">
+          <path class="el" data-layer="mantle"      d="M 65,265 A 185,185 0 0,1 435,265 L 340,265 A 90,90 0 0,0 160,265 Z" fill="#E87722"/>
+          <path class="el" data-layer="outer-core"  d="M 160,265 A 90,90 0 0,1 340,265 L 295,265 A 45,45 0 0,0 205,265 Z"   fill="#CC2200"/>
+          <path class="el" data-layer="inner-core"  d="M 205,265 A 45,45 0 0,1 295,265 Z"                                   fill="#FFD700"/>
+          <path class="el" data-layer="lithosphere" d="M 45,265 A 205,205 0 0,1 455,265 L 435,265 A 185,185 0 0,0 65,265 Z" fill="#8B4513"/>
+          <line x1="40" y1="265" x2="460" y2="265" stroke="#334" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="layer-info-panel">
+        <div class="layer-name-row" style="--lc:#8B4513">
+          <span class="layer-dot"></span>
+          <h2>ליתוספרה וקליפה</h2>
+        </div>
+        <div class="pres-stats">
+          <div class="pres-stat"><span>עומק</span><strong>0–100 ק"מ</strong></div>
+          <div class="pres-stat"><span>טמפרטורה</span><strong>עד 900°C</strong></div>
+          <div class="pres-stat"><span>מצב</span><strong>מוצק קשיח</strong></div>
+        </div>
+        <p class="pres-desc">השכבה החיצונית הקשיחה. הקליפה יחד עם החלק העליון של המעטה יוצרים את <strong>הליתוספרה</strong> — הלוחות הטקטוניים שלנו. מתחתיה נמצאת האסתנוספרה הגמישה.</p>
+        <p class="pres-fact">🏔️ הרים, יבשות ורצפת האוקיינוסים — הכל קליפה!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 3: Mantle ─ -->
+    <div class="slide slide-layer" data-slide="3" data-layer="mantle">
+      <div class="pres-earth" data-highlight="mantle">
+        <svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg">
+          <path class="el" data-layer="mantle"      d="M 65,265 A 185,185 0 0,1 435,265 L 340,265 A 90,90 0 0,0 160,265 Z" fill="#E87722"/>
+          <path class="el" data-layer="outer-core"  d="M 160,265 A 90,90 0 0,1 340,265 L 295,265 A 45,45 0 0,0 205,265 Z"   fill="#CC2200"/>
+          <path class="el" data-layer="inner-core"  d="M 205,265 A 45,45 0 0,1 295,265 Z"                                   fill="#FFD700"/>
+          <path class="el" data-layer="lithosphere" d="M 45,265 A 205,205 0 0,1 455,265 L 435,265 A 185,185 0 0,0 65,265 Z" fill="#8B4513"/>
+          <line x1="40" y1="265" x2="460" y2="265" stroke="#334" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="layer-info-panel">
+        <div class="layer-name-row" style="--lc:#E87722">
+          <span class="layer-dot"></span>
+          <h2>מעטה ואסתנוספרה</h2>
+        </div>
+        <div class="pres-stats">
+          <div class="pres-stat"><span>עומק</span><strong>100–2,900 ק"מ</strong></div>
+          <div class="pres-stat"><span>טמפרטורה</span><strong>900–3,700°C</strong></div>
+          <div class="pres-stat"><span>מצב</span><strong>מוצק גמיש</strong></div>
+        </div>
+        <p class="pres-desc">84% מנפח כדור הארץ! חלקו העליון — <strong>האסתנוספרה</strong> — גמיש כמו פלסטלינה. זרמי הסעה במעטה הם המנוע שמניע את הלוחות הטקטוניים.</p>
+        <p class="pres-fact">🔄 הלוחות שוחים על האסתנוספרה כמו קרח על מים!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 4: Outer Core ─ -->
+    <div class="slide slide-layer" data-slide="4" data-layer="outer-core">
+      <div class="pres-earth" data-highlight="outer-core">
+        <svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg">
+          <path class="el" data-layer="mantle"      d="M 65,265 A 185,185 0 0,1 435,265 L 340,265 A 90,90 0 0,0 160,265 Z" fill="#E87722"/>
+          <path class="el" data-layer="outer-core"  d="M 160,265 A 90,90 0 0,1 340,265 L 295,265 A 45,45 0 0,0 205,265 Z"   fill="#CC2200"/>
+          <path class="el" data-layer="inner-core"  d="M 205,265 A 45,45 0 0,1 295,265 Z"                                   fill="#FFD700"/>
+          <path class="el" data-layer="lithosphere" d="M 45,265 A 205,205 0 0,1 455,265 L 435,265 A 185,185 0 0,0 65,265 Z" fill="#8B4513"/>
+          <line x1="40" y1="265" x2="460" y2="265" stroke="#334" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="layer-info-panel">
+        <div class="layer-name-row" style="--lc:#CC2200">
+          <span class="layer-dot"></span>
+          <h2>גרעין חיצוני</h2>
+        </div>
+        <div class="pres-stats">
+          <div class="pres-stat"><span>עומק</span><strong>2,900–5,150 ק"מ</strong></div>
+          <div class="pres-stat"><span>טמפרטורה</span><strong>3,700–5,000°C</strong></div>
+          <div class="pres-stat"><span>מצב</span><strong>נוזלי!</strong></div>
+        </div>
+        <p class="pres-desc">ברזל-ניקל <strong>נוזלי</strong>. זרמי הברזל הנוזלי יוצרים את <strong>השדה המגנטי של כדור הארץ</strong> — המגן שמגן עלינו מקרינת השמש.</p>
+        <p class="pres-fact">🧲 בלי הגרעין החיצוני — אין מגנט, אין הגנה, אין חיים!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 5: Inner Core ─ -->
+    <div class="slide slide-layer" data-slide="5" data-layer="inner-core">
+      <div class="pres-earth" data-highlight="inner-core">
+        <svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg">
+          <path class="el" data-layer="mantle"      d="M 65,265 A 185,185 0 0,1 435,265 L 340,265 A 90,90 0 0,0 160,265 Z" fill="#E87722"/>
+          <path class="el" data-layer="outer-core"  d="M 160,265 A 90,90 0 0,1 340,265 L 295,265 A 45,45 0 0,0 205,265 Z"   fill="#CC2200"/>
+          <path class="el" data-layer="inner-core"  d="M 205,265 A 45,45 0 0,1 295,265 Z"                                   fill="#FFD700"/>
+          <path class="el" data-layer="lithosphere" d="M 45,265 A 205,205 0 0,1 455,265 L 435,265 A 185,185 0 0,0 65,265 Z" fill="#8B4513"/>
+          <line x1="40" y1="265" x2="460" y2="265" stroke="#334" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="layer-info-panel">
+        <div class="layer-name-row" style="--lc:#FFD700">
+          <span class="layer-dot"></span>
+          <h2 style="color:#FFD700">גרעין פנימי</h2>
+        </div>
+        <div class="pres-stats">
+          <div class="pres-stat"><span>עומק</span><strong>5,150–6,371 ק"מ</strong></div>
+          <div class="pres-stat"><span>טמפרטורה</span><strong>5,000–6,000°C</strong></div>
+          <div class="pres-stat"><span>מצב</span><strong>מוצק!</strong></div>
+        </div>
+        <p class="pres-desc">כדור ברזל-ניקל <strong>מוצק</strong> ברדיוס כ-1,200 ק"מ. למרות הטמפרטורה הקיצונית, הלחץ האדיר מכל הכיוונים מונע ממנו להפוך לנוזל.</p>
+        <p class="pres-fact">⭐ חם כמו פני השמש — אך לחץ עצום שומר אותו מוצק!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 6: Key Concept ─ -->
+    <div class="slide slide-concept" data-slide="6">
+      <h2 class="concept-slide-title">מושג מפתח</h2>
+      <div class="concept-vs">
+        <div class="cv-col cv-litho">
+          <div class="cv-icon">🪨</div>
+          <h3>ליתוספרה</h3>
+          <ul>
+            <li>קשיחה ושבירה</li>
+            <li>קליפה + מעטה עליון</li>
+            <li>עובי: ~100 ק"מ</li>
+            <li>הלוחות הטקטוניים</li>
+          </ul>
+        </div>
+        <div class="cv-divider">
+          <span>VS</span>
+        </div>
+        <div class="cv-col cv-astheno">
+          <div class="cv-icon">🌊</div>
+          <h3>אסתנוספרה</h3>
+          <ul>
+            <li>גמישה כמו פלסטלינה</li>
+            <li>חלק עליון של המעטה</li>
+            <li>עובי: ~200 ק"מ</li>
+            <li>המצע שהלוחות זורמים עליו</li>
+          </ul>
+        </div>
+      </div>
+      <p class="concept-note">
+        💡 ההבדל הוא מכני — קשיח מול גמיש — לא כימי.
+      </p>
+    </div>
+
+    <!-- ─ Slide 7: Summary ─ -->
+    <div class="slide slide-summary" data-slide="7">
+      <h2>סיכום — מה למדנו?</h2>
+      <div class="summary-grid">
+        <div class="sum-item" style="--lc:#8B4513">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>ליתוספרה</strong>
+            <span>קשיחה, 0–100 ק"מ, הלוחות הטקטוניים</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#E87722">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>מעטה ואסתנוספרה</strong>
+            <span>גמיש, 84% מנפח כדור הארץ, מניע את הלוחות</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#CC2200">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>גרעין חיצוני</strong>
+            <span>נוזלי, יוצר את השדה המגנטי</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#FFD700">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>גרעין פנימי</strong>
+            <span>מוצק, חם כמו פני השמש</span>
+          </div>
+        </div>
+      </div>
+      <a href="/quiz/1" class="pres-quiz-btn">לחידון מודול 1 ←</a>
+    </div>
+
+  </div><!-- /pres-stage -->
+
+  <!-- Navigation -->
+  <nav class="pres-nav">
+    <button class="pres-arrow" id="pres-prev" aria-label="שקופית קודמת">→</button>
+    <div class="pres-dots" id="pres-dots">
+      <button class="dot-btn active" data-target="0" aria-label="שקופית 1"></button>
+      <button class="dot-btn" data-target="1" aria-label="שקופית 2"></button>
+      <button class="dot-btn" data-target="2" aria-label="שקופית 3"></button>
+      <button class="dot-btn" data-target="3" aria-label="שקופית 4"></button>
+      <button class="dot-btn" data-target="4" aria-label="שקופית 5"></button>
+      <button class="dot-btn" data-target="5" aria-label="שקופית 6"></button>
+      <button class="dot-btn" data-target="6" aria-label="שקופית 7"></button>
+      <button class="dot-btn" data-target="7" aria-label="שקופית 8"></button>
+    </div>
+    <button class="pres-arrow" id="pres-next" aria-label="שקופית הבאה">←</button>
+  </nav>
+
+</div><!-- /pres-overlay -->
+
+<script>
+  const overlay   = document.getElementById('m1-pres')!;
+  const openBtn   = document.getElementById('open-presentation')!;
+  const closeBtn  = document.getElementById('pres-close')!;
+  const prevBtn   = document.getElementById('pres-prev')!;
+  const nextBtn   = document.getElementById('pres-next')!;
+  const counter   = document.getElementById('pres-counter')!;
+  const dotBtns   = document.querySelectorAll('.dot-btn');
+  const slides    = document.querySelectorAll<HTMLElement>('.slide');
+  const TOTAL     = slides.length;
+  let current     = 0;
+
+  function goTo(n: number) {
+    slides[current].classList.remove('active');
+    dotBtns[current].classList.remove('active');
+    current = Math.max(0, Math.min(TOTAL - 1, n));
+    slides[current].classList.add('active');
+    dotBtns[current].classList.add('active');
+    counter.textContent = `${current + 1} / ${TOTAL}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === TOTAL - 1;
+  }
+
+  function open() {
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    goTo(0);
+    overlay.focus();
+  }
+
+  function close() {
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  dotBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => goTo(i));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay.hidden) return;
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowDown')  goTo(current + 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp')    goTo(current - 1);
+    if (e.key === 'Escape') close();
+  });
+
+  // init state
+  prevBtn.disabled = true;
+</script>
+
+<style>
+/* ── Open button ── */
+.pres-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition);
+  margin-bottom: 0.5rem;
+}
+.pres-open-btn:hover { background: #1e4a72; }
+
+/* ── Overlay ── */
+.pres-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #07111c;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.pres-overlay[hidden] { display: none; }
+
+/* ── Close & Counter ── */
+.pres-close {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  background: transparent;
+  border: 1px solid #334;
+  color: var(--color-muted);
+  border-radius: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: color var(--transition), border-color var(--transition);
+}
+.pres-close:hover { color: white; border-color: white; }
+
+.pres-counter {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* ── Stage (slides area) ── */
+.pres-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Slides ── */
+.slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 2.5rem 2.5rem 0.5rem;
+  animation: fadeIn 0.35s ease;
+}
+
+.slide.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Title Slide ── */
+.slide-title {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.slide-title-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pres-badge {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+}
+
+.slide-title h1 {
+  font-size: clamp(3rem, 7.2vw, 5.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.pres-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--color-muted);
+}
+
+.pres-hint {
+  font-size: 0.85rem;
+  color: #334;
+  margin-top: 1rem;
+}
+
+.title-earth {
+  width: min(280px, 55vw);
+  opacity: 0.8;
+}
+
+/* ── Overview Slide ── */
+.slide-overview {
+  flex-direction: row;
+  align-items: center;
+  gap: 3rem;
+}
+
+.overview-text {
+  flex: 0 0 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.overview-text h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.64rem);
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.overview-text p {
+  font-size: clamp(1.14rem, 2.16vw, 1.44rem);
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.overview-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.overview-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Earth SVG Container ── */
+.pres-earth {
+  flex: 1;
+  max-width: 520px;
+}
+
+.pres-earth svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #0a1520;
+}
+
+/* Layer highlighting */
+.pres-earth[data-highlight="lithosphere"] .el:not([data-layer="lithosphere"]) { opacity: 0.15; transition: opacity 0.4s; }
+.pres-earth[data-highlight="lithosphere"] .el[data-layer="lithosphere"] { filter: brightness(1.5) drop-shadow(0 0 10px #8B4513); transition: filter 0.4s; }
+
+.pres-earth[data-highlight="mantle"] .el:not([data-layer="mantle"]) { opacity: 0.15; transition: opacity 0.4s; }
+.pres-earth[data-highlight="mantle"] .el[data-layer="mantle"] { filter: brightness(1.4) drop-shadow(0 0 14px #E87722); transition: filter 0.4s; }
+
+.pres-earth[data-highlight="outer-core"] .el:not([data-layer="outer-core"]) { opacity: 0.15; transition: opacity 0.4s; }
+.pres-earth[data-highlight="outer-core"] .el[data-layer="outer-core"] { filter: brightness(1.5) drop-shadow(0 0 12px #CC2200); transition: filter 0.4s; }
+
+.pres-earth[data-highlight="inner-core"] .el:not([data-layer="inner-core"]) { opacity: 0.15; transition: opacity 0.4s; }
+.pres-earth[data-highlight="inner-core"] .el[data-layer="inner-core"] { filter: brightness(1.6) drop-shadow(0 0 16px #FFD700); transition: filter 0.4s; }
+
+/* ── Layer Slides ── */
+.slide-layer {
+  flex-direction: row;
+  align-items: center;
+  gap: 3rem;
+}
+
+.layer-info-panel {
+  flex: 0 0 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.layer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.layer-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lc, #888);
+  flex-shrink: 0;
+}
+
+.layer-name-row h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.64rem);
+  font-weight: 900;
+  color: var(--lc, var(--color-accent));
+}
+
+.pres-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pres-stat {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pres-stat span   { font-size: 0.75rem; color: var(--color-muted); }
+.pres-stat strong { font-size: 1.2rem; color: var(--color-text); }
+
+.pres-desc {
+  font-size: clamp(1.14rem, 2.16vw, 1.38rem);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.pres-desc strong { color: var(--color-accent); }
+
+.pres-fact {
+  background: rgba(74,179,232,0.08);
+  border-right: 3px solid var(--color-accent);
+  padding: 0.75rem 1rem;
+  border-radius: 0 10px 10px 0;
+  font-size: clamp(1.14rem, 2.16vw, 1.32rem);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ── Concept Slide ── */
+.slide-concept {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.concept-slide-title {
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.concept-vs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+.cv-col {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cv-litho   { background: rgba(139,69,19,0.2); border: 1px solid #8B4513; }
+.cv-astheno { background: rgba(232,119,34,0.15); border: 1px solid #E87722; }
+
+.cv-icon { font-size: 2.5rem; }
+
+.cv-col h3 { font-size: 1.56rem; font-weight: 800; }
+.cv-litho h3   { color: #c8906a; }
+.cv-astheno h3 { color: #E87722; }
+
+.cv-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.cv-col li {
+  font-size: clamp(1.08rem, 1.92vw, 1.26rem);
+  color: var(--color-muted);
+  padding-right: 0.5rem;
+  border-right: 2px solid rgba(255,255,255,0.1);
+  text-align: right;
+}
+
+.cv-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cv-divider span {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-muted);
+}
+
+.concept-note {
+  font-size: clamp(1.08rem, 2.16vw, 1.32rem);
+  color: var(--color-muted);
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  max-width: 680px;
+}
+
+/* ── Summary Slide ── */
+.slide-summary {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.slide-summary h2 {
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.sum-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-right: 3px solid var(--lc, #888);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.sum-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lc, #888);
+  flex-shrink: 0;
+}
+
+.sum-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sum-item strong {
+  font-size: clamp(1.14rem, 2.16vw, 1.32rem);
+  color: var(--color-text);
+}
+
+.sum-item span {
+  font-size: clamp(0.96rem, 1.68vw, 1.08rem);
+  color: var(--color-muted);
+}
+
+.pres-quiz-btn {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+.pres-quiz-btn:hover { opacity: 0.85; }
+
+/* ── Navigation ── */
+.pres-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  border-top: 1px solid #1a2a3a;
+}
+
+.pres-arrow {
+  background: transparent;
+  border: 1px solid #334;
+  color: var(--color-muted);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.1rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: color var(--transition), border-color var(--transition);
+}
+.pres-arrow:hover:not(:disabled) { color: white; border-color: var(--color-accent); }
+.pres-arrow:disabled { opacity: 0.25; cursor: default; }
+
+.pres-dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: #334;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  padding: 0;
+}
+.dot-btn.active { background: var(--color-accent); transform: scale(1.4); }
+.dot-btn:hover  { background: var(--color-muted); }
+
+/* ── Mobile adjustments ── */
+@media (max-width: 700px) {
+  .slide-layer, .slide-overview { flex-direction: column; gap: 1.5rem; }
+  .overview-text { flex: none; }
+  .layer-info-panel { flex: none; }
+  .concept-vs { grid-template-columns: 1fr; }
+  .cv-divider { display: none; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .slide { padding: 2rem 1rem 0.5rem; }
+}
+</style>

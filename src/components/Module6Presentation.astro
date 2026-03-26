@@ -1,0 +1,850 @@
+---
+// Module 6 — Presentation Mode (fullscreen, keyboard-navigable)
+---
+
+<!-- Trigger button -->
+<button id="open-pres6" class="pres6-open-btn" aria-label="פתח מצב הצגה">
+  מצב הצגה
+</button>
+
+<!-- ══════════════════════════════════════════════
+     Fullscreen overlay
+══════════════════════════════════════════════ -->
+<div id="m6-pres" class="pres6-overlay" hidden aria-modal="true" role="dialog">
+
+  <!-- Close -->
+  <button class="pres6-close" id="pres6-close" aria-label="סגור">✕</button>
+
+  <!-- Slide counter -->
+  <div class="pres6-counter" id="pres6-counter">1 / 9</div>
+
+  <!-- Dot navigation -->
+  <div class="pres6-dots" id="pres6-dots">
+    <button class="dot-btn6 active" data-slide6="0" aria-label="שקופית 1"></button>
+    <button class="dot-btn6" data-slide6="1" aria-label="שקופית 2"></button>
+    <button class="dot-btn6" data-slide6="2" aria-label="שקופית 3"></button>
+    <button class="dot-btn6" data-slide6="3" aria-label="שקופית 4"></button>
+    <button class="dot-btn6" data-slide6="4" aria-label="שקופית 5"></button>
+    <button class="dot-btn6" data-slide6="5" aria-label="שקופית 6"></button>
+    <button class="dot-btn6" data-slide6="6" aria-label="שקופית 7"></button>
+    <button class="dot-btn6" data-slide6="7" aria-label="שקופית 8"></button>
+    <button class="dot-btn6" data-slide6="8" aria-label="שקופית 9"></button>
+  </div>
+
+  <!-- Prev/Next -->
+  <button class="pres6-prev" id="pres6-prev" aria-label="שקופית קודמת">‹</button>
+  <button class="pres6-next" id="pres6-next" aria-label="שקופית הבאה">›</button>
+
+  <!-- ─── SLIDES ─── -->
+  <div class="pres6-stage" id="pres6-stage">
+
+    <!-- ─ Slide 0: Title ─ -->
+    <div class="slide6 slide6-title active6" data-slide="0">
+      <div class="s6-title-content">
+        <span class="pres6-badge">מודול 6</span>
+        <h1>ראיות והיסטוריה</h1>
+        <p class="pres6-subtitle">כיצד ידענו? כיצד הוכחנו?</p>
+        <p class="pres6-hint">השתמשו במקשי החצים ← → לניווט</p>
+      </div>
+      <svg class="s6-title-deco" viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pangaea silhouette -->
+        <ellipse cx="170" cy="90" rx="100" ry="65" fill="#3a2008" opacity="0.5"/>
+        <path d="M 120,60 C 90,72 72,100 76,138 C 80,170 98,188 120,192 C 148,198 172,180 185,158 C 202,132 208,105 200,80 C 192,55 160,48 120,60 Z"
+              fill="#5a3a10" stroke="#8B4513" stroke-width="2"/>
+        <!-- Crack lines -->
+        <path d="M 130,85 L 145,120 L 155,150" stroke="#4ab3e8" stroke-width="1.5" fill="none" opacity="0.6" stroke-dasharray="4,3"/>
+        <path d="M 160,75 L 170,110" stroke="#4ab3e8" stroke-width="1.5" fill="none" opacity="0.6" stroke-dasharray="4,3"/>
+      </svg>
+    </div>
+
+    <!-- ─ Slide 1: Alfred Wegener ─ -->
+    <div class="slide6" data-slide="1">
+      <h2 class="s6-title">אלפרד ווגנר (1880–1930)</h2>
+      <div class="s6-two-col">
+        <div class="s6-portrait">
+          <!-- Portrait illustration -->
+          <svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg"
+               style="width:160px;display:block;border-radius:12px;background:#0a1a2e;">
+            <!-- Background -->
+            <rect x="0" y="0" width="180" height="220" fill="#0a1a2e"/>
+            <!-- Body / coat -->
+            <rect x="50" y="130" width="80" height="90" rx="4" fill="#2a3a50"/>
+            <!-- Collar / tie -->
+            <polygon points="90,130 78,155 90,150 102,155" fill="#1a2a3e"/>
+            <!-- Head -->
+            <ellipse cx="90" cy="95" rx="38" ry="44" fill="#c8a882"/>
+            <!-- Hair -->
+            <ellipse cx="90" cy="60" rx="38" ry="16" fill="#5a4a30"/>
+            <!-- Ears -->
+            <ellipse cx="52" cy="95" rx="8" ry="10" fill="#c8a882"/>
+            <ellipse cx="128" cy="95" rx="8" ry="10" fill="#c8a882"/>
+            <!-- Eyes -->
+            <circle cx="76" cy="90" r="5" fill="#2a2a1a"/>
+            <circle cx="104" cy="90" r="5" fill="#2a2a1a"/>
+            <circle cx="77" cy="89" r="2" fill="white"/>
+            <circle cx="105" cy="89" r="2" fill="white"/>
+            <!-- Mustache -->
+            <path d="M 76,108 C 82,112 90,113 90,113 C 90,113 98,112 104,108" stroke="#5a4a30" stroke-width="3" fill="none"/>
+            <!-- Suit details -->
+            <rect x="60" y="130" width="12" height="60" fill="#3a4a60" opacity="0.5"/>
+            <!-- Name badge area -->
+            <rect x="30" y="195" width="120" height="22" rx="4" fill="#0d1825"/>
+            <text x="90" y="210" fill="#4ab3e8" font-size="10" font-family="Heebo,sans-serif"
+                  text-anchor="middle" font-weight="700">Alfred Wegener</text>
+          </svg>
+        </div>
+        <div class="s6-text-side">
+          <ul class="pres6-fact-list">
+            <li><strong>נולד:</strong> 1880, ברלין, גרמניה</li>
+            <li><strong>מקצוע:</strong> מטאורולוג — לא גיאולוג!</li>
+            <li><strong>1912:</strong> מציע שהיבשות היו פעם מאוחדות ב"פנגאה"</li>
+            <li><strong>תגובת המדע:</strong> לעג ודחייה</li>
+            <li><strong>1930:</strong> מת בגרינלנד בגיל 50 — לא ראה את אישור תיאוריתו</li>
+          </ul>
+          <div class="s6-quote">
+            <p>"היבשות פעם היו מאוחדות — ואני יכול להוכיח זאת"</p>
+            <cite>— אלפרד ווגנר, 1912</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 2: Pangaea ─ -->
+    <div class="slide6" data-slide="2">
+      <h2 class="s6-title">פנגאה — יבשת-העל</h2>
+      <div class="s6-pangaea-frame">
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg"
+             style="width:100%;max-width:648px;display:block;border-radius:12px;background:#0d1825;">
+
+          <!-- Left: Pangaea -->
+          <rect x="0" y="0" width="240" height="280" fill="#0a1520"/>
+          <text x="120" y="20" fill="#e8edf2" font-size="11" font-weight="700"
+                font-family="Heebo,sans-serif" text-anchor="middle">250 מיליון שנה</text>
+          <path d="M 120,55 C 80,65 60,95 65,130 C 70,170 85,198 100,222 C 115,248 130,255 150,248 C 170,255 188,238 195,210 C 210,185 215,158 210,130 C 224,112 215,84 196,70 C 178,52 148,47 120,55 Z"
+                fill="#5a3a10" stroke="#8B4513" stroke-width="2"/>
+          <text x="148" y="158" fill="white" font-size="14" font-weight="800"
+                font-family="Heebo,sans-serif" text-anchor="middle">פנגאה</text>
+
+          <!-- Divider -->
+          <rect x="238" y="0" width="24" height="280" fill="#0a1520"/>
+          <text x="250" y="145" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif"
+                text-anchor="middle">←</text>
+          <text x="250" y="157" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif"
+                text-anchor="middle">←</text>
+
+          <!-- Right: Today -->
+          <rect x="262" y="0" width="238" height="280" fill="#0a1520"/>
+          <text x="381" y="20" fill="#e8edf2" font-size="11" font-weight="700"
+                font-family="Heebo,sans-serif" text-anchor="middle">היום</text>
+
+          <!-- North America -->
+          <path d="M 278,40 C 268,50 266,68 272,82 C 278,95 288,104 300,106 C 312,108 320,99 324,86 C 328,72 325,55 318,44 C 309,33 288,30 278,40 Z"
+                fill="#5a3a10" stroke="#8B4513" stroke-width="1.5"/>
+          <text x="296" y="74" fill="#e8edf2" font-size="7" font-family="Heebo,sans-serif" text-anchor="middle">צ. אמריקה</text>
+
+          <!-- South America -->
+          <path d="M 286,130 C 277,138 273,153 276,168 C 279,182 288,195 300,198 C 312,201 320,194 324,180 C 328,165 325,148 318,135 C 311,122 295,122 286,130 Z"
+                fill="#5a3a10" stroke="#8B4513" stroke-width="1.5"/>
+          <text x="300" y="163" fill="#e8edf2" font-size="7" font-family="Heebo,sans-serif" text-anchor="middle">ד. אמריקה</text>
+
+          <!-- Africa/Europe -->
+          <path d="M 378,32 C 369,39 363,53 366,71 C 369,88 378,102 387,115 C 396,128 402,141 401,158 C 399,174 390,185 383,194 C 376,202 367,198 363,185 C 360,172 362,154 367,141 C 373,127 376,113 373,96 C 370,80 365,65 370,50 C 373,39 382,28 378,32 Z"
+                fill="#5a3a10" stroke="#8B4513" stroke-width="1.5"/>
+          <text x="385" y="112" fill="#e8edf2" font-size="7" font-family="Heebo,sans-serif" text-anchor="middle">אפריקה</text>
+
+          <!-- Australia -->
+          <path d="M 440,190 C 432,195 428,208 433,219 C 438,230 450,234 460,229 C 471,224 474,212 469,201 C 464,190 448,185 440,190 Z"
+                fill="#5a3a10" stroke="#8B4513" stroke-width="1.5"/>
+          <text x="452" y="211" fill="#e8edf2" font-size="7" font-family="Heebo,sans-serif" text-anchor="middle">אוסטרליה</text>
+
+        </svg>
+      </div>
+      <p class="s6-caption">יבשת-על אחת לפני 250 מיליון שנה → יבשות נפרדות היום</p>
+    </div>
+
+    <!-- ─ Slide 3: Evidence 1 — Coastlines ─ -->
+    <div class="slide6" data-slide="3">
+      <h2 class="s6-title">ראיה 1: התאמת קווי חוף</h2>
+      <div class="s6-evidence-layout">
+        <div class="s6-ev-visual">
+          <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg"
+               style="width:100%;max-width:336px;display:block;border-radius:10px;background:#0a1520;">
+            <!-- Ocean -->
+            <rect x="0" y="0" width="240" height="200" fill="#0d1f35"/>
+            <!-- South America (right side) -->
+            <path d="M 155,30 C 148,38 142,55 144,75 C 146,95 154,112 162,126 C 170,140 175,155 172,170 C 169,180 162,185 155,182 C 148,180 144,172 144,162 C 143,152 148,140 152,128 C 156,115 157,100 153,85 C 150,70 145,55 148,40 C 151,28 158,22 155,30 Z"
+                  fill="#6b4a18" stroke="#8B4513" stroke-width="2"/>
+            <!-- Africa (left side) -->
+            <path d="M 88,28 C 95,35 100,52 98,72 C 96,92 88,110 80,124 C 72,138 67,152 70,167 C 72,178 80,184 88,181 C 96,178 100,170 100,160 C 100,150 96,138 92,126 C 88,112 88,97 90,82 C 92,67 97,52 94,38 C 92,27 85,20 88,28 Z"
+                  fill="#6b4a18" stroke="#8B4513" stroke-width="2"/>
+            <!-- Puzzle arrows showing fit -->
+            <path d="M 102,100 L 142,100" stroke="#4ab3e8" stroke-width="2" stroke-dasharray="4,3" fill="none"/>
+            <polygon points="142,96 150,100 142,104" fill="#4ab3e8"/>
+            <text x="122" y="94" fill="#4ab3e8" font-size="9" font-family="Heebo,sans-serif" text-anchor="middle">מתאים!</text>
+            <!-- Labels -->
+            <text x="75" y="18" fill="#e8edf2" font-size="9" font-family="Heebo,sans-serif" text-anchor="middle">אפריקה</text>
+            <text x="163" y="18" fill="#e8edf2" font-size="9" font-family="Heebo,sans-serif" text-anchor="middle">ד. אמריקה</text>
+          </svg>
+        </div>
+        <div class="s6-ev-text">
+          <p class="s6-ev-big">🧩 כמו חלקי פאזל</p>
+          <ul class="pres6-fact-list">
+            <li>ווגנר הבחין בהתאמה על גבי מפה ב-1912</li>
+            <li>החוף המזרחי של אמריקה הדרומית מתאים לחוף המערבי של אפריקה</li>
+            <li>לא מקרה — הם היו מחוברים!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 4: Evidence 2 — Fossils ─ -->
+    <div class="slide6" data-slide="4">
+      <h2 class="s6-title">ראיה 2: מאובנים זהים</h2>
+      <div class="s6-evidence-layout">
+        <div class="s6-ev-visual">
+          <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg"
+               style="width:100%;max-width:336px;display:block;border-radius:10px;background:#0a1520;">
+            <rect x="0" y="0" width="240" height="200" fill="#0d1f35"/>
+            <!-- Ocean between -->
+            <rect x="90" y="0" width="60" height="200" fill="#0d2a45"/>
+            <text x="120" y="105" fill="#1a4a7a" font-size="9" font-family="Heebo,sans-serif" text-anchor="middle">אטלנטי</text>
+            <!-- Africa left landmass -->
+            <rect x="0" y="0" width="90" height="200" fill="#1a1208"/>
+            <!-- S America right landmass -->
+            <rect x="150" y="0" width="90" height="200" fill="#1a1208"/>
+            <!-- Fossil on Africa side -->
+            <ellipse cx="52" cy="100" rx="28" ry="12" fill="#3a2a08" stroke="#8B4513" stroke-width="1.5"/>
+            <path d="M 36,100 C 40,90 52,86 64,90 L 68,100 L 64,110 C 52,114 40,110 36,100 Z" fill="#5a3a10"/>
+            <text x="52" y="104" fill="#e8edf2" font-size="7" font-family="Heebo,sans-serif" text-anchor="middle">מסוזאורוס</text>
+            <text x="52" y="130" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">אפריקה</text>
+            <!-- Fossil on S America side -->
+            <ellipse cx="188" cy="100" rx="28" ry="12" fill="#3a2a08" stroke="#8B4513" stroke-width="1.5"/>
+            <path d="M 172,100 C 176,90 188,86 200,90 L 204,100 L 200,110 C 188,114 176,110 172,100 Z" fill="#5a3a10"/>
+            <text x="188" y="104" fill="#e8edf2" font-size="7" font-family="Heebo,sans-serif" text-anchor="middle">מסוזאורוס</text>
+            <text x="188" y="130" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">ברזיל</text>
+            <!-- Equal sign / same species -->
+            <text x="120" y="95" fill="#CC2200" font-size="16" font-family="Heebo,sans-serif" text-anchor="middle">?</text>
+            <text x="120" y="75" fill="#CC2200" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">כיצד?!</text>
+          </svg>
+        </div>
+        <div class="s6-ev-text">
+          <p class="s6-ev-big">🦕 מסוזאורוס</p>
+          <ul class="pres6-fact-list">
+            <li>זוחל מים מתוקים קטן</li>
+            <li>נמצא גם בברזיל וגם באפריקה</li>
+            <li>לא יכול לשחות אוקיינוסים</li>
+            <li>מסקנה: שתי היבשות היו מחוברות!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 5: Evidence 3 — Seafloor Spreading ─ -->
+    <div class="slide6" data-slide="5">
+      <h2 class="s6-title">ראיה 3: הפצת קרקעית הים</h2>
+      <div class="s6-evidence-layout">
+        <div class="s6-ev-visual">
+          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg"
+               style="width:100%;max-width:360px;display:block;border-radius:10px;background:#050e1a;">
+            <defs>
+              <style>
+                .sf6 { animation: sf6a 2s ease-in-out infinite; }
+                @keyframes sf6a { 0%,100%{opacity:1} 50%{opacity:0.4} }
+              </style>
+            </defs>
+            <!-- Ocean floor -->
+            <rect x="0" y="80" width="260" height="120" fill="#1a3a5c"/>
+            <!-- Age bands (older = darker, away from ridge) -->
+            <rect x="0" y="80" width="35" height="120" fill="#0a1a30" opacity="0.7"/>
+            <rect x="35" y="80" width="30" height="120" fill="#0f2540" opacity="0.6"/>
+            <rect x="65" y="80" width="25" height="120" fill="#153060" opacity="0.5"/>
+            <rect x="160" y="80" width="25" height="120" fill="#153060" opacity="0.5"/>
+            <rect x="185" y="80" width="30" height="120" fill="#0f2540" opacity="0.6"/>
+            <rect x="215" y="80" width="45" height="120" fill="#0a1a30" opacity="0.7"/>
+            <!-- Ridge center -->
+            <path d="M 110,80 L 130,50 L 150,80" fill="#CC2200"/>
+            <rect x="122" y="50" width="16" height="140" fill="#CC2200" opacity="0.8"/>
+            <!-- Spreading arrows -->
+            <path class="sf6" d="M 108,110 L 70,110" stroke="#4ab3e8" stroke-width="2" fill="none"/>
+            <polygon points="70,106 60,110 70,114" fill="#4ab3e8" opacity="0.8"/>
+            <path class="sf6" d="M 152,110 L 190,110" stroke="#4ab3e8" stroke-width="2" fill="none" style="animation-delay:0.2s"/>
+            <polygon points="190,106 200,110 190,114" fill="#4ab3e8" opacity="0.8"/>
+            <!-- Labels -->
+            <text x="130" y="40" fill="white" font-size="9" font-weight="700"
+                  font-family="Heebo,sans-serif" text-anchor="middle">רכס אמצע</text>
+            <text x="25" y="170" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">ישן</text>
+            <text x="130" y="170" fill="#4ab3e8" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">צעיר</text>
+            <text x="235" y="170" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">ישן</text>
+            <!-- Age label -->
+            <text x="130" y="75" fill="white" font-size="8" font-family="Heebo,sans-serif" text-anchor="middle">לבה חדשה</text>
+          </svg>
+        </div>
+        <div class="s6-ev-text">
+          <p class="s6-ev-big">🌊 הארי הס, 1960</p>
+          <ul class="pres6-fact-list">
+            <li>קרקעית האוקיינוס צעירה יותר ליד הרכס</li>
+            <li>מזדקנת לכיוון היבשות</li>
+            <li>סלע חדש נוצר ברכס ומדחף לוחות</li>
+            <li>הוכחה ישירה לתנועת הלוחות!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 6: Evidence 4 — Paleomagnetism ─ -->
+    <div class="slide6" data-slide="6">
+      <h2 class="s6-title">ראיה 4: פליאומגנטיזם</h2>
+      <div class="s6-evidence-layout">
+        <div class="s6-ev-visual">
+          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg"
+               style="width:100%;max-width:360px;display:block;border-radius:10px;background:#050e1a;">
+            <!-- Ocean floor -->
+            <rect x="0" y="60" width="260" height="140" fill="#1a2a4a"/>
+            <!-- Magnetic stripes — alternating polarity -->
+            <rect x="0" y="60" width="30" height="140" fill="#2244aa" opacity="0.6"/>
+            <rect x="30" y="60" width="25" height="140" fill="#882222" opacity="0.5"/>
+            <rect x="55" y="60" width="22" height="140" fill="#2244aa" opacity="0.6"/>
+            <rect x="77" y="60" width="18" height="140" fill="#882222" opacity="0.5"/>
+            <rect x="95" y="60" width="35" height="140" fill="#2244aa" opacity="0.7"/>
+            <!-- Ridge -->
+            <path d="M 110,60 L 130,30 L 150,60" fill="#CC2200"/>
+            <rect x="118" y="30" width="24" height="170" fill="#CC2200" opacity="0.7"/>
+            <!-- Mirror stripes right -->
+            <rect x="142" y="60" width="35" height="140" fill="#2244aa" opacity="0.7"/>
+            <rect x="177" y="60" width="18" height="140" fill="#882222" opacity="0.5"/>
+            <rect x="195" y="60" width="22" height="140" fill="#2244aa" opacity="0.6"/>
+            <rect x="217" y="60" width="25" height="140" fill="#882222" opacity="0.5"/>
+            <rect x="242" y="60" width="18" height="140" fill="#2244aa" opacity="0.6"/>
+            <!-- Symmetry indicator -->
+            <line x1="130" y1="55" x2="130" y2="200" stroke="white" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+            <!-- Labels -->
+            <text x="15" y="55" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif">N</text>
+            <text x="40" y="55" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif">S</text>
+            <text x="58" y="55" fill="#7a9bb5" font-size="8" font-family="Heebo,sans-serif">N</text>
+            <text x="130" y="22" fill="white" font-size="9" font-weight="700"
+                  font-family="Heebo,sans-serif" text-anchor="middle">רכס</text>
+            <text x="130" y="185" fill="#4ab3e8" font-size="8" font-family="Heebo,sans-serif"
+                  text-anchor="middle">סימטריה מושלמת משני הצדדים</text>
+          </svg>
+        </div>
+        <div class="s6-ev-text">
+          <p class="s6-ev-big">🧲 רצועות מגנטיות</p>
+          <ul class="pres6-fact-list">
+            <li>לבה מתמצקת "מקפיאה" כיוון שדה מגנטי</li>
+            <li>רצועות סימטריות משני צידי הרכס</li>
+            <li>מוכיחות: סלע נוצר בריכוז ונע לצדדים</li>
+            <li>הוכחה ישירה לתנועת לוחות!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 7: Wegener Vindicated ─ -->
+    <div class="slide6 slide6-hero" data-slide="7">
+      <div class="s6-hero-content">
+        <div class="s6-hero-year">1968</div>
+        <h2 class="s6-hero-title">ווגנר הוכח צודק!</h2>
+        <p class="s6-hero-sub">38 שנה לאחר מותו</p>
+        <div class="s6-hero-facts">
+          <div class="s6-hero-fact">🧩 התאמת קווי חוף</div>
+          <div class="s6-hero-fact">🦕 מאובנים זהים</div>
+          <div class="s6-hero-fact">🌊 הפצת קרקעית הים</div>
+          <div class="s6-hero-fact">🧲 פליאומגנטיזם</div>
+        </div>
+        <p class="s6-hero-msg">
+          הקהילה המדעית קיבלה רשמית את טקטוניקת הלוחות. ווגנר שצחקו עליו הפך לאחד מגדולי המדע.
+        </p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 8: Course Summary ─ -->
+    <div class="slide6" data-slide="8">
+      <h2 class="s6-title">מה למדנו בכל הקורס</h2>
+      <div class="s6-course-summary">
+        <div class="s6-mod-card">
+          <span class="s6-mod-num">1</span>
+          <div>
+            <strong>מבנה כדור הארץ</strong>
+            <p>שכבות, ליתוספרה ואסתנוספרה</p>
+          </div>
+        </div>
+        <div class="s6-mod-card">
+          <span class="s6-mod-num">2</span>
+          <div>
+            <strong>הלוחות הטקטוניים</strong>
+            <p>מה הם, כמה יש, ואיפה</p>
+          </div>
+        </div>
+        <div class="s6-mod-card">
+          <span class="s6-mod-num">3</span>
+          <div>
+            <strong>מה מניע את הלוחות?</strong>
+            <p>זרמי הסעה באסתנוספרה</p>
+          </div>
+        </div>
+        <div class="s6-mod-card">
+          <span class="s6-mod-num">4</span>
+          <div>
+            <strong>סוגי גבולות</strong>
+            <p>מתרחק, מתכנס, אורכי</p>
+          </div>
+        </div>
+        <div class="s6-mod-card">
+          <span class="s6-mod-num">5</span>
+          <div>
+            <strong>רעידות אדמה והרי געש</strong>
+            <p>כאשר לוחות נפגשים</p>
+          </div>
+        </div>
+        <div class="s6-mod-card s6-mod-card-current">
+          <span class="s6-mod-num">6</span>
+          <div>
+            <strong>ראיות והיסטוריה</strong>
+            <p>ווגנר הוכח צודק</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pres6-stage -->
+
+</div><!-- /m6-pres -->
+
+<script>
+  (() => {
+    const overlay6    = document.getElementById('m6-pres') as HTMLElement;
+    const openBtn6    = document.getElementById('open-pres6') as HTMLButtonElement;
+    const closeBtn6   = document.getElementById('pres6-close') as HTMLButtonElement;
+    const prevBtn6    = document.getElementById('pres6-prev') as HTMLButtonElement;
+    const nextBtn6    = document.getElementById('pres6-next') as HTMLButtonElement;
+    const counter6    = document.getElementById('pres6-counter') as HTMLElement;
+    const dots6       = document.querySelectorAll<HTMLButtonElement>('.dot-btn6');
+    const slides6     = document.querySelectorAll<HTMLElement>('.slide6');
+    const TOTAL6      = slides6.length;
+    let current6      = 0;
+
+    function goTo6(n: number) {
+      slides6[current6].classList.remove('active6');
+      dots6[current6].classList.remove('active');
+      current6 = (n + TOTAL6) % TOTAL6;
+      slides6[current6].classList.add('active6');
+      dots6[current6].classList.add('active');
+      counter6.textContent = `${current6 + 1} / ${TOTAL6}`;
+    }
+
+    openBtn6.addEventListener('click', () => {
+      overlay6.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn6.addEventListener('click', () => {
+      overlay6.hidden = true;
+      document.body.style.overflow = '';
+    });
+
+    prevBtn6.addEventListener('click', () => goTo6(current6 - 1));
+    nextBtn6.addEventListener('click', () => goTo6(current6 + 1));
+
+    dots6.forEach(d => {
+      d.addEventListener('click', () => {
+        const idx6 = Number(d.dataset.slide6);
+        goTo6(idx6);
+      });
+    });
+
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (overlay6.hidden) return;
+      if (e.key === 'ArrowLeft')  goTo6(current6 + 1);
+      if (e.key === 'ArrowRight') goTo6(current6 - 1);
+      if (e.key === 'Escape') { overlay6.hidden = true; document.body.style.overflow = ''; }
+    });
+  })();
+</script>
+
+<style>
+/* ── Open button ── */
+.pres6-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 1rem;
+}
+.pres6-open-btn:hover { background: #1e4a7a; }
+
+/* ── Overlay ── */
+.pres6-overlay {
+  position: fixed;
+  inset: 0;
+  background: #060d14;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+}
+.pres6-overlay[hidden] { display: none; }
+
+/* ── Controls ── */
+.pres6-close {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.pres6-close:hover { background: rgba(255,255,255,0.2); }
+
+.pres6-counter {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+.pres6-dots {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.dot-btn6 {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  padding: 0;
+}
+.dot-btn6.active {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+
+.pres6-prev,
+.pres6-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  font-size: 2rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s;
+}
+.pres6-prev:hover,
+.pres6-next:hover { background: rgba(255,255,255,0.18); }
+.pres6-prev { right: 1rem; }
+.pres6-next { left: 1rem; }
+
+/* ── Stage ── */
+.pres6-stage {
+  width: min(1020px, 98vw);
+  height: min(672px, 95vh);
+  position: relative;
+}
+
+/* ── Slide base ── */
+.slide6 {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 2rem 2rem;
+  overflow-y: auto;
+}
+.slide6.active6 { display: flex; }
+
+/* ── Title slide ── */
+.slide6-title {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.s6-title-content { position: relative; z-index: 2; }
+.s6-title-deco {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 70vw);
+  opacity: 0.35;
+}
+
+.pres6-badge {
+  display: inline-block;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.slide6-title h1 {
+  font-size: clamp(2.4rem, 6vw, 3.84rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.pres6-subtitle {
+  font-size: 1.32rem;
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+.pres6-hint {
+  font-size: 0.82rem;
+  color: rgba(122,155,181,0.6);
+}
+
+/* ── Content slides ── */
+.s6-title {
+  font-size: clamp(1.68rem, 4.2vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+  flex-shrink: 0;
+}
+
+.s6-two-col {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.s6-portrait { flex-shrink: 0; }
+
+.s6-text-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pres6-fact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pres6-fact-list li {
+  font-size: 1.1rem;
+  color: var(--color-text);
+  line-height: 1.5;
+  padding-right: 1rem;
+  border-right: 2px solid var(--color-ocean);
+}
+
+.s6-quote {
+  background: rgba(74,179,232,0.08);
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.s6-quote p {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--color-text);
+  margin: 0 0 0.3rem;
+}
+.s6-quote cite {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* ── Pangaea slide ── */
+.s6-pangaea-frame {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.s6-caption {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ── Evidence slides ── */
+.s6-evidence-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.s6-ev-visual { flex-shrink: 0; }
+
+.s6-ev-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.s6-ev-big {
+  font-size: 1.44rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+/* ── Hero slide (1968) ── */
+.slide6-hero {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1a0a00 0%, #060d14 70%);
+}
+
+.s6-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.s6-hero-year {
+  font-size: 4.8rem;
+  font-weight: 900;
+  color: #FF6600;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(255,102,0,0.5);
+}
+
+.s6-hero-title {
+  font-size: 2.64rem;
+  font-weight: 900;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.s6-hero-sub {
+  font-size: 1.2rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.s6-hero-facts {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.s6-hero-fact {
+  background: rgba(255,102,0,0.1);
+  border: 1px solid rgba(255,102,0,0.4);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.s6-hero-msg {
+  font-size: 1.14rem;
+  color: var(--color-muted);
+  max-width: 600px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Course summary slide ── */
+.s6-course-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .s6-course-summary { grid-template-columns: repeat(2, 1fr); }
+  .s6-evidence-layout { flex-direction: column; }
+  .s6-two-col { flex-direction: column; }
+}
+
+.s6-mod-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--color-ocean);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.s6-mod-card-current {
+  border-color: var(--color-accent);
+  background: rgba(74,179,232,0.07);
+}
+
+.s6-mod-num {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.82rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.s6-mod-card strong {
+  font-size: 0.82rem;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.s6-mod-card p {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+</style>

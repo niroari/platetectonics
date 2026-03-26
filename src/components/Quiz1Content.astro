@@ -1,0 +1,405 @@
+---
+// Quiz 1 — מבנה כדור הארץ
+---
+
+<div class="quiz" id="quiz1">
+
+  <!-- Progress bar -->
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-bar" id="quiz-progress"></div>
+  </div>
+  <p class="quiz-progress-label" id="quiz-label">ענו על השאלות כדי לראות את הציון</p>
+
+  <!-- Questions -->
+  <div class="questions">
+
+    <!-- Q1 -->
+    <div class="q-card" data-q="0">
+      <div class="q-num">שאלה 1</div>
+      <p class="q-text">כמה שכבות עיקריות יש לכדור הארץ?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">2</button>
+        <button class="opt" data-correct="false">3</button>
+        <button class="opt" data-correct="true">4</button>
+        <button class="opt" data-correct="false">6</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>כדור הארץ מורכב מ-4 שכבות עיקריות: קליפה/ליתוספרה, מעטה, גרעין חיצוני וגרעין פנימי.</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" data-q="1">
+      <div class="q-num">שאלה 2</div>
+      <p class="q-text">איזו שכבה של כדור הארץ היא הגדולה ביותר (לפי נפח)?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הקליפה</button>
+        <button class="opt" data-correct="false">הגרעין הפנימי</button>
+        <button class="opt" data-correct="true">המעטה</button>
+        <button class="opt" data-correct="false">הגרעין החיצוני</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>המעטה מהווה כ-84% מנפח כדור הארץ — הרבה יותר מכל שכבה אחרת.</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" data-q="2">
+      <div class="q-num">שאלה 3</div>
+      <p class="q-text">מה ייחודי בגרעין החיצוני לעומת שאר השכבות?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הוא הקר ביותר</button>
+        <button class="opt" data-correct="true">הוא נוזלי</button>
+        <button class="opt" data-correct="false">הוא הדק ביותר</button>
+        <button class="opt" data-correct="false">הוא עשוי מסלע</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>הגרעין החיצוני עשוי מברזל-ניקל <strong>נוזלי</strong>. זרמי הברזל הנוזלי יוצרים את השדה המגנטי של כדור הארץ.</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" data-q="3">
+      <div class="q-num">שאלה 4</div>
+      <p class="q-text">מה ההבדל העיקרי בין ליתוספרה לאסתנוספרה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הן שכבות כימיות שונות לחלוטין</button>
+        <button class="opt" data-correct="true">הליתוספרה קשיחה, האסתנוספרה גמישה</button>
+        <button class="opt" data-correct="false">הליתוספרה נוזלית והאסתנוספרה מוצקת</button>
+        <button class="opt" data-correct="false">הליתוספרה עמוקה יותר</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>ההבדל הוא <strong>מכני</strong> — לא כימי. הליתוספרה קשיחה ושבירה (הלוחות הטקטוניים). האסתנוספרה גמישה כמו פלסטלינה, ועליה הלוחות שוחים.</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" data-q="4">
+      <div class="q-num">שאלה 5</div>
+      <p class="q-text">הגרעין הפנימי הוא החלק החם ביותר בכדור הארץ (~6,000°C). מדוע הוא בכל זאת מוצק?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">כי הוא עשוי מחומר שלא נמס</button>
+        <button class="opt" data-correct="false">כי אין שם חום אמיתי</button>
+        <button class="opt" data-correct="true">כי הלחץ האדיר מכל הכיוונים מונע ממנו להפוך לנוזל</button>
+        <button class="opt" data-correct="false">כי הוא מקורר על ידי הגרעין החיצוני</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>לחץ, לא רק טמפרטורה, קובע מצב צבירה. בגרעין הפנימי הלחץ כה עצום — כמשקל כל שאר כדור הארץ מוטל עליו — שהחומר נשאר מוצק למרות הטמפרטורה.</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" data-q="5">
+      <div class="q-num">שאלה 6</div>
+      <p class="q-text">מה תפקיד הגרעין החיצוני עבור החיים על פני כדור הארץ?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">לספק חום לפני השטח</button>
+        <button class="opt" data-correct="false">לאחסן מים</button>
+        <button class="opt" data-correct="true">ליצור את השדה המגנטי שמגן עלינו מקרינת השמש</button>
+        <button class="opt" data-correct="false">להניע רעידות אדמה</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>ברזל-ניקל נוזלי זורם בגרעין החיצוני ויוצר שדה מגנטי. בלי שדה זה, הרוח השמשית הייתה מפרקת את האטמוספרה — כפי שקרה למאדים.</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-q="6">
+      <div class="q-num">שאלה 7</div>
+      <p class="q-text">הלוחות הטקטוניים "שוחים" על איזו שכבה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הגרעין החיצוני</button>
+        <button class="opt" data-correct="false">הקליפה</button>
+        <button class="opt" data-correct="true">האסתנוספרה</button>
+        <button class="opt" data-correct="false">הגרעין הפנימי</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>האסתנוספרה — חלקו העליון הגמיש של המעטה — היא "הים" שעליו הלוחות הטקטוניים הקשיחים (הליתוספרה) שוחים ונעים.</p>
+      </div>
+    </div>
+
+  </div><!-- /questions -->
+
+  <!-- Score card (appears after all answered) -->
+  <div class="score-card" id="score-card" hidden>
+    <div class="score-display" id="score-display"></div>
+    <p class="score-msg" id="score-msg"></p>
+    <div class="score-actions">
+      <button class="btn btn-secondary" id="retry-btn">נסה שוב</button>
+      <a href="/module/2" class="btn btn-primary">מודול הבא ←</a>
+    </div>
+  </div>
+
+</div><!-- /quiz -->
+
+<script>
+  const TOTAL = 7;
+  let answered = 0;
+  let correct  = 0;
+
+  function updateProgress() {
+    const pct = Math.round((answered / TOTAL) * 100);
+    (document.getElementById('quiz-progress') as HTMLElement).style.width = pct + '%';
+    const label = document.getElementById('quiz-label')!;
+    if (answered < TOTAL) {
+      label.textContent = `${answered} / ${TOTAL} שאלות נענו`;
+    } else {
+      label.textContent = `כל השאלות נענו!`;
+      showScore();
+    }
+  }
+
+  function showScore() {
+    const card = document.getElementById('score-card') as HTMLElement;
+    card.hidden = false;
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const display = document.getElementById('score-display')!;
+    const msg     = document.getElementById('score-msg')!;
+
+    display.textContent = `${correct} / ${TOTAL}`;
+
+    const pct = correct / TOTAL;
+    if (pct === 1)        { display.className = 'score-display score-perfect'; msg.textContent = '🌟 מושלם! שליטה מלאה בחומר.'; }
+    else if (pct >= 0.71) { display.className = 'score-display score-good';    msg.textContent = '👍 יפה מאוד! כדאי לחזור על הנושאים שפספסת.'; }
+    else if (pct >= 0.43) { display.className = 'score-display score-ok';      msg.textContent = '📖 בסדר. חזור על המודול ונסה שוב.'; }
+    else                  { display.className = 'score-display score-low';     msg.textContent = '💪 המשך לתרגל. חזור על המודול ולמד שוב.'; }
+  }
+
+  document.querySelectorAll<HTMLElement>('.q-card').forEach(card => {
+    const opts = card.querySelectorAll<HTMLButtonElement>('.opt');
+    const feedback = card.querySelector<HTMLElement>('.q-feedback')!;
+    const icon     = feedback.querySelector<HTMLElement>('.feedback-icon')!;
+    let done = false;
+
+    opts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+        answered++;
+
+        const isCorrect = btn.dataset.correct === 'true';
+        if (isCorrect) correct++;
+
+        // Style all buttons
+        opts.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.correct === 'true') b.classList.add('opt-correct');
+          else if (b === btn)               b.classList.add('opt-wrong');
+          else                              b.classList.add('opt-dim');
+        });
+
+        // Show feedback
+        feedback.hidden = false;
+        icon.textContent = isCorrect ? '✅ נכון!' : '❌ לא נכון.';
+        icon.className = 'feedback-icon ' + (isCorrect ? 'fi-correct' : 'fi-wrong');
+
+        updateProgress();
+      });
+    });
+  });
+
+  document.getElementById('retry-btn')!.addEventListener('click', () => {
+    // Reset all question cards
+    answered = 0; correct = 0;
+    document.querySelectorAll<HTMLElement>('.q-card').forEach(card => {
+      card.querySelectorAll<HTMLButtonElement>('.opt').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('opt-correct', 'opt-wrong', 'opt-dim');
+      });
+      (card.querySelector('.q-feedback') as HTMLElement).hidden = true;
+    });
+    (document.getElementById('score-card') as HTMLElement).hidden = true;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Init
+  updateProgress();
+</script>
+
+<style>
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Progress */
+.quiz-progress-wrap {
+  height: 6px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--color-accent);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.quiz-progress-label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+/* Question cards */
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.q-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.2s;
+}
+
+.q-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+/* Options */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .options { grid-template-columns: 1fr; }
+}
+
+.opt {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 0.97rem;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  line-height: 1.45;
+}
+
+.opt:hover:not(:disabled) {
+  background: rgba(74,179,232,0.12);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.opt:disabled { cursor: default; }
+
+.opt-correct {
+  background: rgba(34,197,94,0.15) !important;
+  border-color: #22c55e !important;
+  color: #86efac !important;
+  font-weight: 700;
+}
+
+.opt-wrong {
+  background: rgba(239,68,68,0.15) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
+}
+
+.opt-dim { opacity: 0.4; }
+
+/* Feedback */
+.q-feedback {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-right: 3px solid #334;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.q-feedback[hidden] { display: none; }
+
+.feedback-icon {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.fi-correct { color: #22c55e; }
+.fi-wrong   { color: #ef4444; }
+
+.q-feedback strong { color: var(--color-text); }
+
+/* Score card */
+.score-card {
+  margin-top: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.score-card[hidden] { display: none; }
+
+.score-display {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.score-perfect { color: #fbbf24; }
+.score-good    { color: #22c55e; }
+.score-ok      { color: var(--color-accent); }
+.score-low     { color: var(--color-muted); }
+
+.score-msg {
+  font-size: 1.05rem;
+  color: var(--color-muted);
+}
+
+.score-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+</style>

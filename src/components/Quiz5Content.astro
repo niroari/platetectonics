@@ -1,0 +1,227 @@
+---
+// Quiz 5 — רעידות אדמה והרי געש
+---
+
+<div class="quiz" id="quiz5">
+
+  <!-- Progress bar -->
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-bar" id="quiz5-progress"></div>
+  </div>
+  <p class="quiz-progress-label" id="quiz5-label">ענו על השאלות כדי לראות את הציון</p>
+
+  <!-- Questions -->
+  <div class="questions">
+
+    <!-- Q1 -->
+    <div class="q-card" data-q="0">
+      <div class="q-num">שאלה 1</div>
+      <p class="q-text">מה גורם לרוב רעידות האדמה והתפרצויות הרי הגעש?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">שינויי מזג אוויר</button>
+        <button class="opt" data-correct="true">תנועת לוחות טקטוניים</button>
+        <button class="opt" data-correct="false">פעילות שמש</button>
+        <button class="opt" data-correct="false">מטאורים</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>רוב רעידות האדמה והרי הגעש מתרחשים לאורך גבולות לוחות טקטוניים, שם האנרגיה מצטברת ומשתחררת.</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" data-q="1">
+      <div class="q-num">שאלה 2</div>
+      <p class="q-text">מה הוא "המוקד" (Hypocenter) של רעידת אדמה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הנקודה על פני השטח שם מרגישים הכי חזק</button>
+        <button class="opt" data-correct="true">נקודת מקור הרעש מתחת לאדמה</button>
+        <button class="opt" data-correct="false">מרכז כדור הארץ</button>
+        <button class="opt" data-correct="false">תחנת המדידה</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>המוקד הוא הנקודה מתחת לאדמה שבה מתחילה ההזזה לאורך קו השבר ומשתחררת האנרגיה. האפיצנטר הוא הנקודה על פני השטח ישירות מעליו.</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" data-q="2">
+      <div class="q-num">שאלה 3</div>
+      <p class="q-text">באיזה אזור בעולם מרוכזים 90% מרעידות האדמה וגם רוב הרי הגעש?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">המזרח התיכון</button>
+        <button class="opt" data-correct="false">אוקיינוס האטלנטי</button>
+        <button class="opt" data-correct="true">טבעת האש סביב האוקיינוס השקט</button>
+        <button class="opt" data-correct="false">אפריקה</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>"טבעת האש" (Ring of Fire) היא אזור פעילות גיאולוגית אינטנסיבית המקיפה את האוקיינוס השקט, שם נמצאים רוב גבולות הסובדוקציה.</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" data-q="3">
+      <div class="q-num">שאלה 4</div>
+      <p class="q-text">מה מכיל "תא המגמה" בהר געש?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">מים רותחים</button>
+        <button class="opt" data-correct="false">גז טבעי</button>
+        <button class="opt" data-correct="true">סלע מותך (מגמה)</button>
+        <button class="opt" data-correct="false">אוויר דחוס</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>תא המגמה הוא מאגר של סלע מותך (מגמה) מתחת לאדמה. לחץ הגזים במגמה הוא הדלק שמניע את ההתפרצות — מגמה עולה בצינור ויוצאת מהפתח כלבה.</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" data-q="4">
+      <div class="q-num">שאלה 5</div>
+      <p class="q-text">מה ההבדל בין מגמה ללבה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">מגמה חמה יותר</button>
+        <button class="opt" data-correct="true">לבה היא מגמה שיצאה מהר הגעש לפני השטח</button>
+        <button class="opt" data-correct="false">הם חומרים שונים לחלוטין</button>
+        <button class="opt" data-correct="false">לבה נמצאת בעומק</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>מגמה (Magma) = סלע מותך מתחת לאדמה. לבה (Lava) = אותו חומר בדיוק, אחרי שיצא לפני השטח. שם שונה, חומר זהה!</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" data-q="5">
+      <div class="q-num">שאלה 6</div>
+      <p class="q-text">מדוע ישראל חווה רעידות אדמה למרות שאינה על טבעת האש?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">בגלל הים התיכון</button>
+        <button class="opt" data-correct="true">בגלל הבקע הסורי-אפריקאי</button>
+        <button class="opt" data-correct="false">בגלל מחצבות</button>
+        <button class="opt" data-correct="false">בגלל פצצות גרעיניות היסטוריות</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>ישראל נמצאת על הבקע הסורי-אפריקאי — גבול אורכי בין לוח ערב ולוח אפריקה. תנועת הלוחות לאורך שבר ים המלח יוצרת רעידות אדמה באזור.</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-q="6">
+      <div class="q-num">שאלה 7</div>
+      <p class="q-text">איזו תופעה אחראית לרוב הרי הגעש סביב האוקיינוס השקט?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">התרחקות לוחות</button>
+        <button class="opt" data-correct="true">סובדוקציה (שקיעת לוח אוקייני מתחת ללוח יבשתי)</button>
+        <button class="opt" data-correct="false">גבול אורכי</button>
+        <button class="opt" data-correct="false">שינויי מזג אוויר</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>כאשר לוח אוקייני שוקע מתחת ללוח יבשתי (סובדוקציה), הלחץ והחום גורמים לו להתמוגג. המגמה עולה ויוצרת הרי גובה עם פעילות וולקנית — כמו הרי האנדים או הרי יפן.</p>
+      </div>
+    </div>
+
+  </div><!-- /questions -->
+
+  <!-- Score card -->
+  <div class="score-card" id="score5-card" hidden>
+    <div class="score-display" id="score5-display"></div>
+    <p class="score-msg" id="score5-msg"></p>
+    <div class="score-actions">
+      <button class="btn btn-secondary" id="retry5-btn">נסה שוב</button>
+      <a href="/module/6" class="btn btn-primary">מודול הבא ←</a>
+    </div>
+  </div>
+
+</div><!-- /quiz -->
+
+<script>
+  const TOTAL5Q = 7;
+  let answered5 = 0;
+  let correct5  = 0;
+
+  function updateProgress5() {
+    const pct5 = Math.round((answered5 / TOTAL5Q) * 100);
+    (document.getElementById('quiz5-progress') as HTMLElement).style.width = pct5 + '%';
+    const label5 = document.getElementById('quiz5-label')!;
+    if (answered5 < TOTAL5Q) {
+      label5.textContent = `${answered5} / ${TOTAL5Q} שאלות נענו`;
+    } else {
+      label5.textContent = `כל השאלות נענו!`;
+      showScore5();
+    }
+  }
+
+  function showScore5() {
+    const card5 = document.getElementById('score5-card') as HTMLElement;
+    card5.hidden = false;
+    card5.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const display5 = document.getElementById('score5-display')!;
+    const msg5     = document.getElementById('score5-msg')!;
+
+    display5.textContent = `${correct5} / ${TOTAL5Q}`;
+
+    const pct5 = correct5 / TOTAL5Q;
+    if (pct5 === 1)        { display5.className = 'score-display score-perfect'; msg5.textContent = '🌟 מושלם! שליטה מלאה בחומר.'; }
+    else if (pct5 >= 0.71) { display5.className = 'score-display score-good';    msg5.textContent = '👍 יפה מאוד! כדאי לחזור על הנושאים שפספסת.'; }
+    else if (pct5 >= 0.43) { display5.className = 'score-display score-ok';      msg5.textContent = '📖 בסדר. חזור על המודול ונסה שוב.'; }
+    else                   { display5.className = 'score-display score-low';     msg5.textContent = '💪 המשך לתרגל. חזור על המודול ולמד שוב.'; }
+  }
+
+  document.querySelectorAll<HTMLElement>('#quiz5 .q-card').forEach(card => {
+    const opts5     = card.querySelectorAll<HTMLButtonElement>('.opt');
+    const feedback5 = card.querySelector<HTMLElement>('.q-feedback')!;
+    const icon5     = feedback5.querySelector<HTMLElement>('.feedback-icon')!;
+    let done5 = false;
+
+    opts5.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (done5) return;
+        done5 = true;
+        answered5++;
+
+        const isCorrect5 = btn.dataset.correct === 'true';
+        if (isCorrect5) correct5++;
+
+        opts5.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.correct === 'true') b.classList.add('opt-correct');
+          else if (b === btn)               b.classList.add('opt-wrong');
+          else                              b.classList.add('opt-dim');
+        });
+
+        feedback5.hidden = false;
+        icon5.textContent = isCorrect5 ? '✅ נכון!' : '❌ לא נכון.';
+        icon5.className = 'feedback-icon ' + (isCorrect5 ? 'fi-correct' : 'fi-wrong');
+
+        updateProgress5();
+      });
+    });
+  });
+
+  document.getElementById('retry5-btn')!.addEventListener('click', () => {
+    answered5 = 0; correct5 = 0;
+    document.querySelectorAll<HTMLElement>('#quiz5 .q-card').forEach(card => {
+      card.querySelectorAll<HTMLButtonElement>('.opt').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('opt-correct', 'opt-wrong', 'opt-dim');
+      });
+      (card.querySelector('.q-feedback') as HTMLElement).hidden = true;
+    });
+    (document.getElementById('score5-card') as HTMLElement).hidden = true;
+    updateProgress5();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  updateProgress5();
+</script>
+
+<style>
+.score-card[hidden] { display: none; }
+.q-feedback[hidden] { display: none; }
+</style>

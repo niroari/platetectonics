@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const terms = [
+  { he: 'ליתוספרה',       en: 'Lithosphere',        def: 'הקליפה החיצונית הקשיחה של כדור הארץ — כוללת את קליפת הגרניט ואת החלק העליון של המעטפת.' },
+  { he: 'אסתנוספרה',      en: 'Asthenosphere',       def: 'שכבת המעטפת הרכה שמתחת לליתוספרה; הזרמים בה מניעים את הלוחות.' },
+  { he: 'זרמי הסעה',      en: 'Convection Currents', def: 'תנועה מעגלית של חומר חם שעולה וחומר קר שיורד — המנוע של תנועת הלוחות.' },
+  { he: 'גבול מתרחק',     en: 'Divergent Boundary',  def: 'מקום שבו שני לוחות מתרחקים זה מזה; נוצרים רכסים תת-ימיים ועמקי בקע.' },
+  { he: 'גבול מתכנס',     en: 'Convergent Boundary', def: 'מקום שבו שני לוחות מתנגשים; נוצרים הרים, תעלות אוקייניות ואזורי השקעה.' },
+  { he: 'גבול אורכי',     en: 'Transform Boundary',  def: 'מקום שבו שני לוחות גולשים זה לצד זה; גורם לרעידות אדמה תכופות.' },
+  { he: 'שבר ים המלח',    en: 'Dead Sea Transform',  def: 'גבול אורכי בין הלוח הערבי ללוח האפריקאי-סיני; חלק מהבקע הסורי-אפריקאי.' },
+  { he: 'סחיפה יבשתית',   en: 'Continental Drift',   def: 'תיאורת וגנר — היבשות נעו לאט לאורך ההיסטוריה הגיאולוגית.' },
+  { he: 'מגמה',           en: 'Magma',               def: 'סלע מותך בתוך כדור הארץ; כאשר פורץ לחוץ נקרא לבה.' },
+];
+---
+
+<Layout title="מילון מושגים">
+  <div class="page-header">
+    <h1>מילון מושגים</h1>
+  </div>
+
+  <dl class="glossary">
+    {terms.map(t => (
+      <div class="card term">
+        <dt>
+          <span class="term-he">{t.he}</span>
+          <span class="term-en">{t.en}</span>
+        </dt>
+        <dd>{t.def}</dd>
+      </div>
+    ))}
+  </dl>
+</Layout>
+
+<style>
+.page-header { padding: 2.5rem 0 1.5rem; }
+h1 { font-size: 2rem; font-weight: 900; color: var(--color-accent); }
+
+.glossary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.term dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.term-he {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.term-en {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.term dd {
+  color: var(--color-text);
+  line-height: 1.6;
+}
+</style>

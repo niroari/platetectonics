@@ -1,0 +1,232 @@
+---
+// Quiz 3 — מה מניע את הלוחות?
+---
+
+<div class="quiz" id="quiz3">
+
+  <!-- Progress bar -->
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-bar" id="quiz3-progress"></div>
+  </div>
+  <p class="quiz-progress-label" id="quiz3-label">ענו על השאלות כדי לראות את הציון</p>
+
+  <!-- Questions -->
+  <div class="questions">
+
+    <!-- Q1 -->
+    <div class="q-card" data-q="0">
+      <div class="q-num">שאלה 1</div>
+      <p class="q-text">מה גורם לתנועת הלוחות הטקטוניים?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">כוח הירח</button>
+        <button class="opt" data-correct="false">רוחות</button>
+        <button class="opt" data-correct="true">זרמי הסעה במעטה</button>
+        <button class="opt" data-correct="false">כוח הצנטריפוגלי</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>חום מהגרעין גורם לזרמי הסעה (Convection Currents) במעטה. זרמים אלה גוררים את הלוחות הטקטוניים.</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" data-q="1">
+      <div class="q-num">שאלה 2</div>
+      <p class="q-text">מהו "זרם הסעה"?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">זרם מים בנהר</button>
+        <button class="opt" data-correct="true">מחזור של חומר שעולה כשחם ושוקע כשקר</button>
+        <button class="opt" data-correct="false">תנועת אוויר</button>
+        <button class="opt" data-correct="false">גל בים</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>זרם הסעה הוא מחזור: חומר חם פחות צפוף ועולה, מתקרר בחלק העליון, נהיה צפוף ושוקע — ואז מתחמם שוב מלמטה. כך נוצר מחזור מתמיד.</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" data-q="2">
+      <div class="q-num">שאלה 3</div>
+      <p class="q-text">מה האנלוגיה הכי טובה לזרמי הסעה במעטה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">קרחון נמס</button>
+        <button class="opt" data-correct="false">מים קרים בכוס</button>
+        <button class="opt" data-correct="true">מים רותחים בסיר</button>
+        <button class="opt" data-correct="false">רוח</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>בסיר רותח, מים חמים עולים מהתחתית, מתפשטים בחלק העליון, מתקררים ושוקעים — בדיוק כמו זרמי הסעה במעטה!</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" data-q="3">
+      <div class="q-num">שאלה 4</div>
+      <p class="q-text">בכמה ס"מ נע לוח טקטוני ממוצע בשנה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">0.1 ס"מ</button>
+        <button class="opt" data-correct="true">3 ס"מ</button>
+        <button class="opt" data-correct="false">1 מטר</button>
+        <button class="opt" data-correct="false">10 ק"מ</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>הלוח הממוצע נע 2–5 ס"מ לשנה — בערך קצב גידול הציפורן! לוח אוסטרליה הוא המהיר ביותר עם ~7 ס"מ לשנה.</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" data-q="4">
+      <div class="q-num">שאלה 5</div>
+      <p class="q-text">אם לוח נע 3 ס"מ לשנה, כמה ק"מ ינוע ב-100 מיליון שנה?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">300 ק"מ</button>
+        <button class="opt" data-correct="true">3,000 ק"מ</button>
+        <button class="opt" data-correct="false">30,000 ק"מ</button>
+        <button class="opt" data-correct="false">300,000 ק"מ</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>3 ס"מ × 100,000,000 שנה = 3,000,000 מטר = 3,000 ק"מ. זה עוזר להסביר כיצד יבשות שהיו מחוברות מצויות כיום רחוקות!</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" data-q="5">
+      <div class="q-num">שאלה 6</div>
+      <p class="q-text">מה קורה כאשר זרם ההסעה מתחלק לשני כיוונים שונים בחלק העליון?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הלוחות מתנגשים</button>
+        <button class="opt" data-correct="true">הלוחות מתרחקים זה מזה</button>
+        <button class="opt" data-correct="false">הלוחות נעצרים</button>
+        <button class="opt" data-correct="false">נוצרת רעידת אדמה מיד</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>כאשר חומר חם עולה ומתפשט לשני הצדדים, הוא גורר את הלוחות שמעליו לכיוונים מנוגדים — זה יוצר גבול מתרחק (Divergent Boundary)!</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-q="6">
+      <div class="q-num">שאלה 7</div>
+      <p class="q-text">מה היה קורה אם לגרעין כדור הארץ לא היה חום?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הלוחות היו זזים מהר יותר</button>
+        <button class="opt" data-correct="true">הלוחות היו נעצרים</button>
+        <button class="opt" data-correct="false">הים היה מתייבש</button>
+        <button class="opt" data-correct="false">הכבידה הייתה גוברת</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>בלי חום מהגרעין — אין זרמי הסעה. בלי זרמי הסעה — אין תנועת לוחות. כדור הארץ היה גיאולוגית "מת" כמו הירח!</p>
+      </div>
+    </div>
+
+  </div><!-- /questions -->
+
+  <!-- Score card (appears after all answered) -->
+  <div class="score-card" id="score3-card" hidden>
+    <div class="score-display" id="score3-display"></div>
+    <p class="score-msg" id="score3-msg"></p>
+    <div class="score-actions">
+      <button class="btn btn-secondary" id="retry3-btn">נסה שוב</button>
+      <a href="/module/4" class="btn btn-primary">מודול הבא ←</a>
+    </div>
+  </div>
+
+</div><!-- /quiz -->
+
+<script>
+  const TOTAL3Q = 7;
+  let answered3 = 0;
+  let correct3  = 0;
+
+  function updateProgress3() {
+    const pct = Math.round((answered3 / TOTAL3Q) * 100);
+    (document.getElementById('quiz3-progress') as HTMLElement).style.width = pct + '%';
+    const label = document.getElementById('quiz3-label')!;
+    if (answered3 < TOTAL3Q) {
+      label.textContent = `${answered3} / ${TOTAL3Q} שאלות נענו`;
+    } else {
+      label.textContent = `כל השאלות נענו!`;
+      showScore3();
+    }
+  }
+
+  function showScore3() {
+    const card = document.getElementById('score3-card') as HTMLElement;
+    card.hidden = false;
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const display = document.getElementById('score3-display')!;
+    const msg     = document.getElementById('score3-msg')!;
+
+    display.textContent = `${correct3} / ${TOTAL3Q}`;
+
+    const pct = correct3 / TOTAL3Q;
+    if (pct === 1)        { display.className = 'score-display score-perfect'; msg.textContent = '🌟 מושלם! שליטה מלאה בחומר.'; }
+    else if (pct >= 0.71) { display.className = 'score-display score-good';    msg.textContent = '👍 יפה מאוד! כדאי לחזור על הנושאים שפספסת.'; }
+    else if (pct >= 0.43) { display.className = 'score-display score-ok';      msg.textContent = '📖 בסדר. חזור על המודול ונסה שוב.'; }
+    else                  { display.className = 'score-display score-low';     msg.textContent = '💪 המשך לתרגל. חזור על המודול ולמד שוב.'; }
+  }
+
+  // Scope to only quiz3's cards
+  document.querySelectorAll<HTMLElement>('#quiz3 .q-card').forEach(card => {
+    const opts = card.querySelectorAll<HTMLButtonElement>('.opt');
+    const feedback = card.querySelector<HTMLElement>('.q-feedback')!;
+    const icon     = feedback.querySelector<HTMLElement>('.feedback-icon')!;
+    let done = false;
+
+    opts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+        answered3++;
+
+        const isCorrect = btn.dataset.correct === 'true';
+        if (isCorrect) correct3++;
+
+        // Style all buttons
+        opts.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.correct === 'true') b.classList.add('opt-correct');
+          else if (b === btn)               b.classList.add('opt-wrong');
+          else                              b.classList.add('opt-dim');
+        });
+
+        // Show feedback
+        feedback.hidden = false;
+        icon.textContent = isCorrect ? '✅ נכון!' : '❌ לא נכון.';
+        icon.className = 'feedback-icon ' + (isCorrect ? 'fi-correct' : 'fi-wrong');
+
+        updateProgress3();
+      });
+    });
+  });
+
+  document.getElementById('retry3-btn')!.addEventListener('click', () => {
+    answered3 = 0; correct3 = 0;
+    document.querySelectorAll<HTMLElement>('#quiz3 .q-card').forEach(card => {
+      card.querySelectorAll<HTMLButtonElement>('.opt').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('opt-correct', 'opt-wrong', 'opt-dim');
+      });
+      (card.querySelector('.q-feedback') as HTMLElement).hidden = true;
+    });
+    (document.getElementById('score3-card') as HTMLElement).hidden = true;
+    updateProgress3();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Init
+  updateProgress3();
+</script>
+
+<style>
+/* Quiz3 uses the shared quiz styles from Quiz1/Quiz2 — only score-card needs hidden override */
+.score-card[hidden] { display: none; }
+.q-feedback[hidden] { display: none; }
+</style>

@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Quiz1Content from '../../components/Quiz1Content.astro';
+import Quiz2Content from '../../components/Quiz2Content.astro';
+import Quiz3Content from '../../components/Quiz3Content.astro';
+import Quiz4Content from '../../components/Quiz4Content.astro';
+import Quiz5Content from '../../components/Quiz5Content.astro';
+import Quiz6Content from '../../components/Quiz6Content.astro';
+
+export function getStaticPaths() {
+  return [1,2,3,4,5,6].map(id => ({ params: { id: String(id) } }));
+}
+
+const { id } = Astro.params;
+const quizNum = Number(id);
+---
+
+<Layout title={`חידון מודול ${id}`}>
+  <div class="quiz-header">
+    <span class="module-badge">חידון — מודול {id}</span>
+    <h1>בדוק את עצמך</h1>
+    <p class="quiz-subtitle">
+      {quizNum === 1 && 'מבנה כדור הארץ — שכבות, ליתוספרה ואסתנוספרה'}
+      {quizNum === 2 && 'הלוחות הטקטוניים'}
+      {quizNum === 3 && 'מה מניע את הלוחות?'}
+      {quizNum === 4 && 'סוגי גבולות טקטוניים'}
+      {quizNum === 5 && 'רעידות אדמה והרי געש'}
+      {quizNum === 6 && 'ראיות והיסטוריה'}
+    </p>
+  </div>
+
+  <div class="card">
+    {quizNum === 1 && <Quiz1Content />}
+    {quizNum === 2 && <Quiz2Content />}
+    {quizNum === 3 && <Quiz3Content />}
+    {quizNum === 4 && <Quiz4Content />}
+    {quizNum === 5 && <Quiz5Content />}
+    {quizNum === 6 && <Quiz6Content />}
+  </div>
+
+  <div class="quiz-nav">
+    <a href={`/module/${id}`} class="btn btn-secondary">חזרה למודול</a>
+    {quizNum < 6 && <a href={`/module/${quizNum + 1}`} class="btn btn-primary">מודול הבא ←</a>}
+  </div>
+</Layout>
+
+<style>
+.quiz-header { padding: 2.5rem 0 1.5rem; }
+
+.module-badge {
+  display: inline-block;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--color-accent);
+}
+
+.quiz-subtitle {
+  color: var(--color-muted);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.placeholder { color: var(--color-muted); font-style: italic; }
+
+.quiz-nav {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem 0 2rem;
+}
+</style>

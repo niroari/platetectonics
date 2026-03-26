@@ -1,0 +1,227 @@
+---
+// Quiz 4 — סוגי גבולות טקטוניים
+---
+
+<div class="quiz" id="quiz4">
+
+  <!-- Progress bar -->
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-bar" id="quiz4-progress"></div>
+  </div>
+  <p class="quiz-progress-label" id="quiz4-label">ענו על השאלות כדי לראות את הציון</p>
+
+  <!-- Questions -->
+  <div class="questions">
+
+    <!-- Q1 -->
+    <div class="q-card" data-q="0">
+      <div class="q-num">שאלה 1</div>
+      <p class="q-text">כמה סוגי גבולות טקטוניים יש?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">2</button>
+        <button class="opt" data-correct="true">3</button>
+        <button class="opt" data-correct="false">4</button>
+        <button class="opt" data-correct="false">6</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>יש שלושה סוגי גבולות: מתרחק, מתכנס ואורכי. לכל אחד תכונות שונות לחלוטין.</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" data-q="1">
+      <div class="q-num">שאלה 2</div>
+      <p class="q-text">איזה גבול יוצר רכסי הרים ותעלות ים עמוקות?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">מתרחק</button>
+        <button class="opt" data-correct="true">מתכנס</button>
+        <button class="opt" data-correct="false">אורכי</button>
+        <button class="opt" data-correct="false">לא אחד מהם</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>גבול מתכנס — כאשר שני לוחות מתנגשים. אם אחד אוקייני ואחד יבשתי: הלוח האוקייני שוקע (סובדוקציה) ויוצר תעלה עמוקה ועל היבשה — הרי גובה והרי געש.</p>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" data-q="2">
+      <div class="q-num">שאלה 3</div>
+      <p class="q-text">מה נוצר בגבול מתרחק?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">הרים</button>
+        <button class="opt" data-correct="false">תעלות ים</button>
+        <button class="opt" data-correct="true">רכסי אמצע האוקיינוס</button>
+        <button class="opt" data-correct="false">רעידות אדמה בלבד</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>בגבול מתרחק, מגמה עולה ממלאת את הפרצה ויוצרת קרקעית ים חדשה — זה נקרא "הפצת קרקעית הים" (Seafloor Spreading). כך נוצרו רכסי אמצע האוקיינוס.</p>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" data-q="3">
+      <div class="q-num">שאלה 4</div>
+      <p class="q-text">מה מיוחד בגבול אורכי (Transform)?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">שני הלוחות שוקעים</button>
+        <button class="opt" data-correct="false">שני הלוחות מתרחקים</button>
+        <button class="opt" data-correct="true">שני הלוחות חולקים זה לצד זה</button>
+        <button class="opt" data-correct="false">נוצרים הרי גובה</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>בגבול אורכי שני הלוחות חולקים זה לצד זה לאורך קו שבר. הם לא מתרחקים ולא מתנגשים — הם "גורדים" זה את זה. זה מייצר רעידות אדמה חזקות.</p>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" data-q="4">
+      <div class="q-num">שאלה 5</div>
+      <p class="q-text">שבר ים המלח הוא דוגמה לאיזה סוג גבול?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">מתרחק</button>
+        <button class="opt" data-correct="false">מתכנס</button>
+        <button class="opt" data-correct="true">אורכי</button>
+        <button class="opt" data-correct="false">אין גבול — זה אותו לוח</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>שבר ים המלח הוא גבול אורכי — לוח ערב חולק לצד לוח אפריקה. ים המלח, כנרת ועמק הירדן נמצאים על קו השבר, ומכאן מגיעות רעידות האדמה באזור.</p>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" data-q="5">
+      <div class="q-num">שאלה 6</div>
+      <p class="q-text">מה קורה כאשר שני לוחות יבשתיים מתנגשים?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">אחד שוקע מתחת לשני</button>
+        <button class="opt" data-correct="true">נוצרים רכסי הרים גבוהים</button>
+        <button class="opt" data-correct="false">שניהם נעלמים</button>
+        <button class="opt" data-correct="false">נוצר אוקיינוס</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>שני לוחות יבשתיים קלים מדי מכדי לשקוע. הם "מתקפלים" כלפי מעלה ויוצרים רכסי הרים. כך נוצרו הרי האימלאיה (לוח הודו + לוח אירופה-אסיה) — ועדיין גדלים!</p>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" data-q="6">
+      <div class="q-num">שאלה 7</div>
+      <p class="q-text">באיזה מדינה ניתן לראות גבול מתרחק על פני האדמה ממש?</p>
+      <div class="options">
+        <button class="opt" data-correct="false">ישראל</button>
+        <button class="opt" data-correct="false">יפן</button>
+        <button class="opt" data-correct="true">איסלנד</button>
+        <button class="opt" data-correct="false">ברזיל</button>
+      </div>
+      <div class="q-feedback" hidden>
+        <span class="feedback-icon"></span>
+        <p>איסלנד יושבת ממש על רכס אמצע האוקיינוס האטלנטי. שני הלוחות — האמריקאי והאירופי — מתרחקים שם, ואפשר לראות את השסע בעין ואף לשחות בין שניהם!</p>
+      </div>
+    </div>
+
+  </div><!-- /questions -->
+
+  <!-- Score card -->
+  <div class="score-card" id="score4-card" hidden>
+    <div class="score-display" id="score4-display"></div>
+    <p class="score-msg" id="score4-msg"></p>
+    <div class="score-actions">
+      <button class="btn btn-secondary" id="retry4-btn">נסה שוב</button>
+      <a href="/module/5" class="btn btn-primary">מודול הבא ←</a>
+    </div>
+  </div>
+
+</div><!-- /quiz -->
+
+<script>
+  const TOTAL4Q = 7;
+  let answered4 = 0;
+  let correct4  = 0;
+
+  function updateProgress4() {
+    const pct4 = Math.round((answered4 / TOTAL4Q) * 100);
+    (document.getElementById('quiz4-progress') as HTMLElement).style.width = pct4 + '%';
+    const label4 = document.getElementById('quiz4-label')!;
+    if (answered4 < TOTAL4Q) {
+      label4.textContent = `${answered4} / ${TOTAL4Q} שאלות נענו`;
+    } else {
+      label4.textContent = `כל השאלות נענו!`;
+      showScore4();
+    }
+  }
+
+  function showScore4() {
+    const card4 = document.getElementById('score4-card') as HTMLElement;
+    card4.hidden = false;
+    card4.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const display4 = document.getElementById('score4-display')!;
+    const msg4     = document.getElementById('score4-msg')!;
+
+    display4.textContent = `${correct4} / ${TOTAL4Q}`;
+
+    const pct4 = correct4 / TOTAL4Q;
+    if (pct4 === 1)        { display4.className = 'score-display score-perfect'; msg4.textContent = '🌟 מושלם! שליטה מלאה בחומר.'; }
+    else if (pct4 >= 0.71) { display4.className = 'score-display score-good';    msg4.textContent = '👍 יפה מאוד! כדאי לחזור על הנושאים שפספסת.'; }
+    else if (pct4 >= 0.43) { display4.className = 'score-display score-ok';      msg4.textContent = '📖 בסדר. חזור על המודול ונסה שוב.'; }
+    else                   { display4.className = 'score-display score-low';     msg4.textContent = '💪 המשך לתרגל. חזור על המודול ולמד שוב.'; }
+  }
+
+  document.querySelectorAll<HTMLElement>('#quiz4 .q-card').forEach(card => {
+    const opts4    = card.querySelectorAll<HTMLButtonElement>('.opt');
+    const feedback4 = card.querySelector<HTMLElement>('.q-feedback')!;
+    const icon4     = feedback4.querySelector<HTMLElement>('.feedback-icon')!;
+    let done4 = false;
+
+    opts4.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (done4) return;
+        done4 = true;
+        answered4++;
+
+        const isCorrect4 = btn.dataset.correct === 'true';
+        if (isCorrect4) correct4++;
+
+        opts4.forEach(b => {
+          b.disabled = true;
+          if (b.dataset.correct === 'true') b.classList.add('opt-correct');
+          else if (b === btn)               b.classList.add('opt-wrong');
+          else                              b.classList.add('opt-dim');
+        });
+
+        feedback4.hidden = false;
+        icon4.textContent = isCorrect4 ? '✅ נכון!' : '❌ לא נכון.';
+        icon4.className = 'feedback-icon ' + (isCorrect4 ? 'fi-correct' : 'fi-wrong');
+
+        updateProgress4();
+      });
+    });
+  });
+
+  document.getElementById('retry4-btn')!.addEventListener('click', () => {
+    answered4 = 0; correct4 = 0;
+    document.querySelectorAll<HTMLElement>('#quiz4 .q-card').forEach(card => {
+      card.querySelectorAll<HTMLButtonElement>('.opt').forEach(b => {
+        b.disabled = false;
+        b.classList.remove('opt-correct', 'opt-wrong', 'opt-dim');
+      });
+      (card.querySelector('.q-feedback') as HTMLElement).hidden = true;
+    });
+    (document.getElementById('score4-card') as HTMLElement).hidden = true;
+    updateProgress4();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  updateProgress4();
+</script>
+
+<style>
+.score-card[hidden] { display: none; }
+.q-feedback[hidden] { display: none; }
+</style>

@@ -1,0 +1,702 @@
+---
+// Module 1 — מבנה כדור הארץ (Earth's Structure)
+---
+
+<div class="m1">
+
+  <!-- ── Intro ── -->
+  <p class="m1-lead">
+    כדור הארץ בנוי כמו בצל — שכבה על גבי שכבה. לכל שכבה חומר שונה, טמפרטורה שונה ומצב צבירה שונה.
+    לחצו על שכבה בתרשים כדי לגלות את סודותיה!
+  </p>
+
+  <!-- ── Interactive Earth Diagram ── -->
+  <div class="m1-explorer">
+
+    <!-- SVG Cross-Section -->
+    <div class="m1-svg-wrap">
+      <svg id="earth-svg" viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg" aria-label="חתך רוחב של כדור הארץ" role="img">
+
+        <!-- Sky / space background -->
+        <defs>
+          <radialGradient id="innerGlow" cx="50%" cy="100%" r="50%">
+            <stop offset="0%" stop-color="#FFD700" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Mantle / Asthenosphere — drawn first (bottom layer) -->
+        <!-- ring r_inner=90 → r_outer=185, center (250,265) -->
+        <!-- outer arc L→R sweep=1 (CW=up); inner arc R→L sweep=0 (CCW=up) -->
+        <path class="earth-layer" data-layer="mantle"
+          d="M 65,265 A 185,185 0 0,1 435,265 L 340,265 A 90,90 0 0,0 160,265 Z"
+          fill="#E87722"/>
+
+        <!-- Outer Core — ring r_inner=45 → r_outer=90 -->
+        <path class="earth-layer" data-layer="outer-core"
+          d="M 160,265 A 90,90 0 0,1 340,265 L 295,265 A 45,45 0 0,0 205,265 Z"
+          fill="#CC2200"/>
+
+        <!-- Inner Core — solid half-disc r=45 -->
+        <path class="earth-layer" data-layer="inner-core"
+          d="M 205,265 A 45,45 0 0,1 295,265 Z"
+          fill="#FFD700" filter="url(#glow)"/>
+
+        <!-- Inner glow overlay -->
+        <path d="M 205,265 A 45,45 0 0,1 295,265 Z" fill="url(#innerGlow)" pointer-events="none"/>
+
+        <!-- Lithosphere — ring r_inner=185 → r_outer=205 -->
+        <path class="earth-layer" data-layer="lithosphere"
+          d="M 45,265 A 205,205 0 0,1 455,265 L 435,265 A 185,185 0 0,0 65,265 Z"
+          fill="#8B4513"/>
+
+        <!-- Diameter / surface line -->
+        <line x1="40" y1="265" x2="460" y2="265" stroke="#334" stroke-width="1.5"/>
+
+        <!-- ─ Labels ─ -->
+
+        <!-- Inner core label -->
+        <text x="250" y="244" text-anchor="middle" fill="#1a1a1a"
+          font-size="11" font-weight="800" font-family="Heebo, sans-serif">גרעין פנימי</text>
+
+        <!-- Outer core label -->
+        <text x="250" y="207" text-anchor="middle" fill="white"
+          font-size="12" font-weight="700" font-family="Heebo, sans-serif">גרעין חיצוני</text>
+
+        <!-- Mantle label -->
+        <text x="250" y="128" text-anchor="middle" fill="white"
+          font-size="14" font-weight="700" font-family="Heebo, sans-serif">מעטה</text>
+        <text x="250" y="147" text-anchor="middle" fill="rgba(255,255,255,0.75)"
+          font-size="11" font-family="Heebo, sans-serif">(כולל אסתנוספרה)</text>
+
+        <!-- Lithosphere leader line + label -->
+        <!-- point on lithosphere arc at ~40° from horizontal: r_mid=195, x=250+195*cos40=250+149=399, y=265-195*sin40=265-125=140 -->
+        <line x1="399" y1="140" x2="438" y2="100" stroke="#c8906a" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="442" y="97" text-anchor="start" fill="#c8906a"
+          font-size="12" font-weight="700" font-family="Heebo, sans-serif">ליתוספרה</text>
+
+        <!-- Depth scale on the left side -->
+        <!-- line from top of diagram to bottom -->
+        <line x1="28" y1="60" x2="28" y2="265" stroke="#445" stroke-width="1"/>
+        <line x1="25" y1="60" x2="31" y2="60" stroke="#445" stroke-width="1.5"/>
+        <line x1="25" y1="265" x2="31" y2="265" stroke="#445" stroke-width="1.5"/>
+        <text x="22" y="165" text-anchor="middle" fill="#556" font-size="9"
+          font-family="Heebo, sans-serif" transform="rotate(-90 22 165)">עומק (ק"מ)</text>
+
+        <!-- Depth markers (depth from surface, diagram not to scale) -->
+        <!-- Surface y=60 → 0 km -->
+        <line x1="25" y1="60" x2="31" y2="60" stroke="#445" stroke-width="1"/>
+        <text x="8" y="63" fill="#445" font-size="8" font-family="Heebo, sans-serif">0</text>
+        <!-- Litho base y=80 → ~100 km -->
+        <line x1="25" y1="80" x2="31" y2="80" stroke="#445" stroke-width="1"/>
+        <text x="8" y="83" fill="#445" font-size="8" font-family="Heebo, sans-serif">100</text>
+        <!-- Outer core top y=175 → 2,900 km -->
+        <line x1="25" y1="175" x2="31" y2="175" stroke="#445" stroke-width="1"/>
+        <text x="2" y="178" fill="#445" font-size="8" font-family="Heebo, sans-serif">2,900</text>
+        <!-- Inner core top y=220 → 5,150 km -->
+        <line x1="25" y1="220" x2="31" y2="220" stroke="#445" stroke-width="1"/>
+        <text x="2" y="223" fill="#445" font-size="8" font-family="Heebo, sans-serif">5,150</text>
+        <!-- Center y=265 → 6,371 km -->
+        <line x1="25" y1="265" x2="31" y2="265" stroke="#445" stroke-width="1"/>
+        <text x="2" y="268" fill="#445" font-size="8" font-family="Heebo, sans-serif">6,371</text>
+
+        <!-- "click hint" arrow on mobile -->
+        <text x="250" y="285" text-anchor="middle" fill="#445"
+          font-size="10" font-family="Heebo, sans-serif">לחצו על שכבה</text>
+      </svg>
+
+      <!-- Colour legend pills -->
+      <div class="m1-legend">
+        <button class="legend-pill" data-layer="lithosphere" style="--c:#8B4513">ליתוספרה</button>
+        <button class="legend-pill" data-layer="mantle"       style="--c:#E87722">מעטה</button>
+        <button class="legend-pill" data-layer="outer-core"   style="--c:#CC2200">גרעין חיצוני</button>
+        <button class="legend-pill" data-layer="inner-core"   style="--c:#FFD700; color:#1a1a1a">גרעין פנימי</button>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="m1-info-panel" id="layer-info-panel">
+
+      <div class="info-hint" id="info-hint">
+        <p>👆 לחצו על שכבה בתרשים</p>
+        <p>כל שכבה מסתירה עולם שלם</p>
+      </div>
+
+      <!-- Lithosphere Card -->
+      <div class="layer-card" id="card-lithosphere" hidden>
+        <div class="card-header" style="--layer-color:#8B4513">
+          <span class="card-dot"></span>
+          <h3>ליתוספרה וקליפה</h3>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">עומק</span><span class="stat-val">0–100 ק"מ</span></div>
+          <div class="stat-item"><span class="stat-label">טמפרטורה</span><span class="stat-val">עד 900°C</span></div>
+          <div class="stat-item"><span class="stat-label">מצב צבירה</span><span class="stat-val">מוצק קשיח</span></div>
+        </div>
+        <p class="card-desc">השכבה החיצונית הקשיחה. הקליפה (~30 ק"מ) יחד עם החלק העליון של המעטה יוצרים את <strong>הליתוספרה</strong> — הלוחות הטקטוניים שלנו. מתחת לה נמצאת האסתנוספרה הגמישה.</p>
+        <p class="card-fact">🏔️ הרים, יבשות ורצפת האוקיינוסים — הכל קליפה!</p>
+      </div>
+
+      <!-- Mantle Card -->
+      <div class="layer-card" id="card-mantle" hidden>
+        <div class="card-header" style="--layer-color:#E87722">
+          <span class="card-dot"></span>
+          <h3>מעטה ואסתנוספרה</h3>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">עומק</span><span class="stat-val">100–2,900 ק"מ</span></div>
+          <div class="stat-item"><span class="stat-label">טמפרטורה</span><span class="stat-val">900–3,700°C</span></div>
+          <div class="stat-item"><span class="stat-label">מצב צבירה</span><span class="stat-val">מוצק גמיש</span></div>
+        </div>
+        <p class="card-desc">החלק הגדול ביותר של כדור הארץ (84% מהנפח!). החלק העליון — <strong>האסתנוספרה</strong> — גמיש כמו פלסטלינה. הלוחות הטקטוניים "שוחים" עליה. זרמי הסעה במעטה הם המנוע שמניע את הלוחות.</p>
+        <p class="card-fact">🔄 הלוחות שוחים על האסתנוספרה כמו קרח על מים!</p>
+      </div>
+
+      <!-- Outer Core Card -->
+      <div class="layer-card" id="card-outer-core" hidden>
+        <div class="card-header" style="--layer-color:#CC2200">
+          <span class="card-dot"></span>
+          <h3>גרעין חיצוני</h3>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">עומק</span><span class="stat-val">2,900–5,150 ק"מ</span></div>
+          <div class="stat-item"><span class="stat-label">טמפרטורה</span><span class="stat-val">3,700–5,000°C</span></div>
+          <div class="stat-item"><span class="stat-label">מצב צבירה</span><span class="stat-val">נוזלי!</span></div>
+        </div>
+        <p class="card-desc">ברזל ניקל בצורה <strong>נוזלית</strong>. תנועת הברזל הנוזלי — כמו זרמים ענקיים — יוצרת את <strong>השדה המגנטי של כדור הארץ</strong>. בלי השדה המגנטי, קרינה מהשמש הייתה מרסקת את כל החיים על פני כדור הארץ.</p>
+        <p class="card-fact">🧲 בלי הגרעין החיצוני — אין מגנט, אין הגנה, אין חיים!</p>
+      </div>
+
+      <!-- Inner Core Card -->
+      <div class="layer-card" id="card-inner-core" hidden>
+        <div class="card-header" style="--layer-color:#FFD700; --layer-text:#1a1a1a">
+          <span class="card-dot"></span>
+          <h3 style="color:#1a1a1a">גרעין פנימי</h3>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">עומק</span><span class="stat-val">5,150–6,371 ק"מ</span></div>
+          <div class="stat-item"><span class="stat-label">טמפרטורה</span><span class="stat-val">5,000–6,000°C</span></div>
+          <div class="stat-item"><span class="stat-label">מצב צבירה</span><span class="stat-val">מוצק!</span></div>
+        </div>
+        <p class="card-desc">כדור ברזל-ניקל <strong>מוצק</strong> ברדיוס של כ-1,200 ק"מ. למרות שהוא החלק החם ביותר, הוא מוצק — כי הלחץ האדיר מכל הכיוונים מונע ממנו להפוך לנוזל.</p>
+        <p class="card-fact">⭐ חם כמו פני השמש — אך לחץ עצום שומר אותו מוצק!</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Key Concept: Lithosphere vs Asthenosphere ── -->
+  <div class="m1-concept-box">
+    <h2 class="concept-title">מושג מפתח: ליתוספרה מול אסתנוספרה</h2>
+    <div class="concept-compare">
+      <div class="compare-col litho-col">
+        <div class="compare-icon">🪨</div>
+        <h3>ליתוספרה</h3>
+        <ul>
+          <li>קשיחה ושבירה</li>
+          <li>קליפה + מעטה עליון</li>
+          <li>עובי: ~100 ק"מ</li>
+          <li>הלוחות הטקטוניים</li>
+        </ul>
+      </div>
+      <div class="compare-vs">VS</div>
+      <div class="compare-col astheno-col">
+        <div class="compare-icon">🌊</div>
+        <h3>אסתנוספרה</h3>
+        <ul>
+          <li>גמישה כמו פלסטלינה</li>
+          <li>חלק עליון של המעטה</li>
+          <li>עובי: ~200 ק"מ</li>
+          <li>המצע שהלוחות זורמים עליו</li>
+        </ul>
+      </div>
+    </div>
+    <p class="concept-note">
+      💡 הבדל חשוב: ליתוספרה ואסתנוספרה אינן שכבות כימיות — הן מוגדרות לפי <strong>תכונות מכניות</strong> (קשיח מול גמיש), לא לפי הרכב הסלע.
+    </p>
+  </div>
+
+  <!-- ── Analogy: Earth as a Peach ── -->
+  <div class="m1-analogy">
+    <h2>כדור הארץ כמו... אפרסק!</h2>
+    <div class="analogy-items">
+      <div class="analogy-item">
+        <span class="analogy-emoji">🟫</span>
+        <div>
+          <strong>קליפת האפרסק</strong>
+          <span>= קליפת כדור הארץ (דקה מאוד!)</span>
+        </div>
+      </div>
+      <div class="analogy-item">
+        <span class="analogy-emoji">🍑</span>
+        <div>
+          <strong>הבשר</strong>
+          <span>= המעטה (החלק הגדול ביותר)</span>
+        </div>
+      </div>
+      <div class="analogy-item">
+        <span class="analogy-emoji">🪨</span>
+        <div>
+          <strong>הגרעין</strong>
+          <span>= גרעין כדור הארץ (ברזל-ניקל)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── גלה בעצמך ── -->
+  <div class="m1-discover">
+    <h2 class="discover-title">🔍 גלה בעצמך</h2>
+    <p class="discover-subtitle">לחצו על השאלה כדי לגלות את התשובה</p>
+
+    <div class="discover-questions">
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">א</span>
+          <span>למה הגרעין הפנימי מוצק, למרות שהוא הכי חם?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            למרות שהטמפרטורה שם היא כ-6,000°C (חם כמו פני השמש!), הלחץ האדיר מכל הכיוונים —
+            כמשקל כל כדור הארץ שמוטל עליו — מונע מהחומר להפוך לנוזל.
+            זהו דוגמה נפלאה לכך שלחץ, לא רק טמפרטורה, קובע את מצב הצבירה.
+          </p>
+        </div>
+      </details>
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">ב</span>
+          <span>כמה עמוק צריך לחפור כדי להגיע לגרעין?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            הגרעין מתחיל בעומק של כ-<strong>2,900 ק"מ</strong>. הקידוח העמוק ביותר שנעשה אי פעם
+            (בריה"מ, שנות ה-70) הגיע לכ-<strong>12 ק"מ</strong> בלבד — פחות מ-0.2% מהדרך לגרעין!
+            אנחנו מכירים את הגרעין רק דרך גלי רעידות אדמה.
+          </p>
+        </div>
+      </details>
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">ג</span>
+          <span>מה יקרה אם הגרעין החיצוני יתקרר ויתמצק?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            תנועת הברזל הנוזלי בגרעין החיצוני יוצרת את <strong>השדה המגנטי של כדור הארץ</strong>.
+            אם הגרעין החיצוני היה מתקרר ומתמצק — השדה המגנטי היה נחלש ונעלם.
+            בלי שדה מגנטי, הרוח השמשית הייתה מפרקת את האטמוספרה — כפי שקרה למאדים.
+          </p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Interactivity ── -->
+<script>
+  const layers = document.querySelectorAll<SVGPathElement>('.earth-layer');
+  const pills  = document.querySelectorAll<HTMLButtonElement>('.legend-pill');
+  const hint   = document.getElementById('info-hint')!;
+
+  function selectLayer(layerId: string) {
+    // Hide hint, hide all cards
+    hint.hidden = true;
+    document.querySelectorAll('.layer-card').forEach(c => ((c as HTMLElement).hidden = true));
+
+    // Show selected card
+    const card = document.getElementById(`card-${layerId}`);
+    if (card) (card as HTMLElement).hidden = false;
+
+    // SVG highlight
+    layers.forEach(l => l.classList.toggle('selected', l.dataset.layer === layerId));
+
+    // Pill highlight
+    pills.forEach(p => p.classList.toggle('active', p.dataset.layer === layerId));
+  }
+
+  layers.forEach(layer => {
+    layer.addEventListener('click', () => selectLayer(layer.dataset.layer!));
+  });
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => selectLayer(pill.dataset.layer!));
+  });
+</script>
+
+<style>
+/* ── Module 1 Wrapper ── */
+.m1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.m1-lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+/* ── Explorer Layout ── */
+.m1-explorer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .m1-explorer { grid-template-columns: 1fr; }
+}
+
+/* ── SVG Panel ── */
+.m1-svg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#earth-svg {
+  width: 100%;
+  border-radius: var(--radius);
+  background: #0a1520;
+  display: block;
+}
+
+/* Layer interaction */
+.earth-layer {
+  cursor: pointer;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.earth-layer:hover {
+  filter: brightness(1.25);
+}
+
+.earth-layer.selected {
+  filter: brightness(1.35);
+  stroke: white;
+  stroke-width: 2.5;
+}
+
+/* Legend pills */
+.m1-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.legend-pill {
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--c, #555);
+  color: var(--layer-text, white);
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.legend-pill:hover { opacity: 1; transform: translateY(-1px); }
+.legend-pill.active { opacity: 1; outline: 2px solid white; outline-offset: 2px; }
+
+/* ── Info Panel ── */
+.m1-info-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-height: 280px;
+}
+
+.info-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 240px;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.info-hint p:first-child { font-size: 1.25rem; font-weight: 700; }
+
+/* Layer cards */
+.layer-card { display: flex; flex-direction: column; gap: 0.9rem; }
+.layer-card[hidden] { display: none; }
+.info-hint[hidden]  { display: none; }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--layer-color, #888);
+  flex-shrink: 0;
+}
+
+.card-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--layer-color, var(--color-accent));
+}
+
+.card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stat-item {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.stat-label { color: var(--color-muted); }
+.stat-val   { font-weight: 700; color: var(--color-text); }
+
+.card-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.card-fact {
+  background: rgba(255,255,255,0.04);
+  border-right: 3px solid var(--color-accent);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ── Key Concept Box ── */
+.m1-concept-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.concept-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+
+.concept-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .concept-compare { grid-template-columns: 1fr; text-align: center; }
+  .compare-vs { font-size: 1rem; }
+}
+
+.compare-col {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.litho-col   { background: rgba(139, 69, 19, 0.15); border: 1px solid #8B4513; }
+.astheno-col { background: rgba(232,119,34, 0.12); border: 1px solid #E87722; }
+
+.compare-icon { font-size: 2rem; }
+
+.compare-col h3 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.litho-col h3   { color: #c8906a; }
+.astheno-col h3 { color: #E87722; }
+
+.compare-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.compare-col li {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  padding-right: 0.5rem;
+  border-right: 2px solid rgba(255,255,255,0.1);
+}
+
+.compare-vs {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.concept-note {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+
+/* ── Analogy ── */
+.m1-analogy {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.m1-analogy h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.analogy-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.analogy-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.analogy-emoji { font-size: 1.8rem; flex-shrink: 0; }
+
+.analogy-item div { display: flex; flex-direction: column; gap: 0.1rem; }
+.analogy-item strong { color: var(--color-text); font-size: 0.95rem; }
+.analogy-item span  { color: var(--color-muted); font-size: 0.88rem; }
+
+/* ── גלה בעצמך ── */
+.m1-discover {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.discover-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+.discover-subtitle {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.discover-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.discover-item {
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.discover-item:hover { border-color: var(--color-accent); }
+.discover-item[open] { border-color: var(--color-accent); }
+
+.discover-item summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.97rem;
+  user-select: none;
+}
+
+.discover-item summary::-webkit-details-marker { display: none; }
+
+.q-num {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.q-arrow {
+  margin-right: auto;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  transition: transform 0.25s;
+}
+
+.discover-item[open] .q-arrow { transform: rotate(180deg); }
+
+.discover-answer {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--color-ocean);
+  padding-top: 1rem;
+}
+
+.discover-answer p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.discover-answer strong { color: var(--color-text); }
+</style>

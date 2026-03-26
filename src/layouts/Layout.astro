@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | טקטוניקת הלוחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/global.css" />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav>
+        <a href="/" class="logo">🌍 טקטוניקת הלוחות</a>
+        <div class="nav-links">
+          <div class="nav-dropdown">
+            <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+              מודולים <span class="nav-dropdown-arrow">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="/module/1" role="menuitem">1 — מבנה כדור הארץ</a>
+              <a href="/module/2" role="menuitem">2 — הלוחות הטקטוניים</a>
+              <a href="/module/3" role="menuitem">3 — מה מניע את הלוחות?</a>
+              <a href="/module/4" role="menuitem">4 — סוגי גבולות</a>
+              <a href="/module/5" role="menuitem">5 — רעידות אדמה והרי געש</a>
+              <a href="/module/6" role="menuitem">6 — ראיות והיסטוריה</a>
+            </div>
+          </div>
+          <a href="/map">מפה</a>
+          <a href="/glossary">מילון</a>
+          <a href="/progress">התקדמות</a>
+        </div>
+      </nav>
+    </header>
+
+    <script is:inline>
+      (function () {
+        var btn  = document.querySelector('.nav-dropdown-btn');
+        var menu = document.querySelector('.nav-dropdown-menu');
+        if (!btn || !menu) return;
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = menu.classList.toggle('open');
+          btn.setAttribute('aria-expanded', open);
+        });
+
+        document.addEventListener('click', function () {
+          menu.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+
+        menu.addEventListener('click', function (e) { e.stopPropagation(); });
+      })();
+    </script>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>טקטוניקת הלוחות</p>
+    </footer>
+  </body>
+</html>

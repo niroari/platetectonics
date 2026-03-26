@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="דף הבית">
+  <section class="hero">
+    <h1>טקטוניקת הלוחות</h1>
+    <p class="subtitle">מסע אל תוך כדור הארץ</p>
+    <div class="mode-buttons">
+      <a href="/module/1" class="btn btn-primary">מצב הצגה</a>
+      <a href="/module/1?study=true" class="btn btn-secondary">לימוד עצמי</a>
+    </div>
+  </section>
+
+  <section class="module-grid">
+    <h2>מודולים</h2>
+    <div class="grid">
+      {[
+        { id: 1, title: 'מבנה כדור הארץ' },
+        { id: 2, title: 'הלוחות הטקטוניים' },
+        { id: 3, title: 'מה מניע את הלוחות?' },
+        { id: 4, title: 'סוגי גבולות' },
+        { id: 5, title: 'רעידות אדמה והרי געש' },
+        { id: 6, title: 'ראיות והיסטוריה' },
+      ].map((m) => (
+        <a href={`/module/${m.id}`} class="card module-card">
+          <span class="module-number">{m.id}</span>
+          <span class="module-title">{m.title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+.hero {
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: var(--color-accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.module-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color 0.2s;
+}
+
+.module-card:hover { border-color: var(--color-accent); }
+
+.module-number {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-asthenosphere);
+  min-width: 2rem;
+}
+
+.module-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+</style>

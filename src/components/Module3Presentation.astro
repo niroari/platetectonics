@@ -1,0 +1,1077 @@
+---
+// Module 3 — Presentation Mode (fullscreen, keyboard-navigable)
+---
+
+<!-- Trigger button (rendered in study page) -->
+<button id="open-pres3" class="pres-open-btn" aria-label="פתח מצב הצגה">
+  🖥️ מצב הצגה
+</button>
+
+<!-- ══════════════════════════════════════════════
+     Fullscreen overlay
+══════════════════════════════════════════════ -->
+<div id="m3-pres" class="pres-overlay" hidden aria-modal="true" role="dialog">
+
+  <!-- Close -->
+  <button class="pres-close" id="pres3-close" aria-label="סגור">✕</button>
+
+  <!-- Slide counter -->
+  <div class="pres-counter" id="pres3-counter">1 / 8</div>
+
+  <!-- ─── SLIDES ─── -->
+  <div class="pres-stage" id="pres3-stage">
+
+    <!-- ─ Slide 0: Title ─ -->
+    <div class="slide slide-title active" data-slide="0">
+      <div class="slide-title-content">
+        <span class="pres-badge">מודול 3</span>
+        <h1>מה מניע את הלוחות?</h1>
+        <p class="pres-subtitle">זרמי הסעה ומנוע כדור הארץ</p>
+        <p class="pres-hint">השתמשו במקשי החצים ← → לניווט</p>
+      </div>
+      <!-- Decorative convection cell mini SVG -->
+      <svg class="title-conv" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Core -->
+        <rect x="0" y="100" width="240" height="30" fill="#CC2200" rx="4" opacity="0.9"/>
+        <!-- Mantle -->
+        <rect x="0" y="30" width="240" height="70" fill="#E87722" opacity="0.7"/>
+        <!-- Lithosphere -->
+        <rect x="0" y="0" width="240" height="30" fill="#8B4513" opacity="0.9"/>
+        <!-- Convection loop left -->
+        <path d="M 60,90 C 60,60 60,45 60,35 C 80,28 100,28 120,35 C 120,45 120,60 120,90 C 100,98 80,98 60,90"
+              stroke="#FFD700" stroke-width="2" stroke-dasharray="6,4" fill="none" opacity="0.8"/>
+        <!-- Convection loop right -->
+        <path d="M 120,90 C 120,60 120,45 120,35 C 140,28 160,28 180,35 C 180,45 180,60 180,90 C 160,98 140,98 120,90"
+              stroke="#FFD700" stroke-width="2" stroke-dasharray="6,4" fill="none" opacity="0.8"/>
+        <!-- Hot dots rising -->
+        <circle cx="60" cy="70" r="5" fill="#CC2200" opacity="0.9"/>
+        <circle cx="120" cy="50" r="5" fill="#E87722" opacity="0.9"/>
+        <circle cx="180" cy="70" r="5" fill="#CC2200" opacity="0.9"/>
+        <!-- Labels -->
+        <text x="90" y="17" text-anchor="middle" fill="white" font-size="8" font-weight="700" font-family="Heebo,sans-serif">ליתוספרה</text>
+        <text x="90" y="70" text-anchor="middle" fill="white" font-size="7" font-family="Heebo,sans-serif">זרמי הסעה</text>
+        <text x="90" y="117" text-anchor="middle" fill="white" font-size="8" font-weight="700" font-family="Heebo,sans-serif">גרעין</text>
+      </svg>
+    </div>
+
+    <!-- ─ Slide 1: The Big Question ─ -->
+    <div class="slide slide-question" data-slide="1">
+      <div class="question-content">
+        <h2 class="s-title">השאלה הגדולה</h2>
+        <div class="big-question-box">
+          <p class="big-q-text">מה גורם ללוחות הטקטוניים לנוע?</p>
+          <p class="big-q-sub">הלוחות זזים לאט, אך בעקביות, כבר מיליארדי שנים. מה המנוע שמאחורי זה?</p>
+        </div>
+        <div class="question-hints">
+          <div class="hint-item">
+            <span class="hint-icon">🤔</span>
+            <p>האם זה כוח הכבידה?</p>
+          </div>
+          <div class="hint-item">
+            <span class="hint-icon">🌬️</span>
+            <p>האם זה רוחות?</p>
+          </div>
+          <div class="hint-item hint-correct">
+            <span class="hint-icon">🔥</span>
+            <p><strong>התשובה: חום!</strong> חום מגרעין כדור הארץ יוצר זרמי הסעה שמניעים את הלוחות.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 2: Heat Source ─ -->
+    <div class="slide slide-heat" data-slide="2">
+      <div class="heat-layout">
+        <div class="heat-text-side">
+          <h2 class="s-title">מקור החום</h2>
+          <p class="pres-lead-text">גרעין כדור הארץ מגיע ל-<strong>6,000°C</strong> — חם כמו פני השמש! חום זה הוא המנוע של כל תנועת הלוחות.</p>
+          <div class="key-facts">
+            <div class="key-fact">
+              <span class="kf-icon">🔥</span>
+              <p>הגרעין מחמם את המעטה מלמטה</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">⬆️</span>
+              <p>חומר מעטה חם עולה (פחות צפוף)</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">⬇️</span>
+              <p>חומר מעטה קר שוקע (יותר צפוף)</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">❄️</span>
+              <p>בלי חום הגרעין — הלוחות היו נעצרים לחלוטין!</p>
+            </div>
+          </div>
+        </div>
+        <div class="heat-svg-side">
+          <img src="/module3slide3.jpg"
+               alt="מקור החום — חתך רוחב של כדור הארץ המראה זרמי חום מהגרעין"
+               style="width:100%; max-width:437px; border-radius:8px; display:block;"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 3: Convection Currents ─ -->
+    <div class="slide slide-conv" data-slide="3">
+      <div class="conv-slide-layout">
+        <h2 class="s-title">זרמי הסעה</h2>
+        <div class="conv-slide-content">
+          <div class="conv-slide-svg-wrap">
+            <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg"
+                 style="width:100%; border-radius:8px; display:block;">
+              <!-- Core -->
+              <rect x="0" y="258" width="600" height="42" fill="#CC2200"/>
+              <text x="300" y="283" text-anchor="middle" fill="white" font-size="12" font-weight="700" font-family="Heebo,sans-serif">מקור חום — גרעין</text>
+              <!-- Mantle -->
+              <rect x="0" y="50" width="600" height="208" fill="#E87722" opacity="0.75"/>
+              <!-- Lithosphere -->
+              <rect x="0" y="0" width="600" height="50" fill="#8B4513"/>
+              <text x="300" y="30" text-anchor="middle" fill="white" font-size="12" font-weight="700" font-family="Heebo,sans-serif">ליתוספרה</text>
+              <!-- Left cell loop -->
+              <path d="M 100,248 C 100,180 100,110 100,65 C 133,55 167,55 200,65 C 200,110 200,180 200,248 C 167,262 133,262 100,248"
+                    stroke="#FFD700" stroke-width="2.5" stroke-dasharray="8,5" fill="none" opacity="0.85"/>
+              <!-- Right cell loop -->
+              <path d="M 400,248 C 400,180 400,110 400,65 C 433,55 467,55 500,65 C 500,110 500,180 500,248 C 467,262 433,262 400,248"
+                    stroke="#FFD700" stroke-width="2.5" stroke-dasharray="8,5" fill="none" opacity="0.85"/>
+              <!-- Arrows on loops -->
+              <!-- Left cell rising -->
+              <circle cx="100" cy="155" r="6" fill="#CC2200" opacity="0.9"/>
+              <circle cx="150" cy="62"  r="6" fill="#E87722" opacity="0.9"/>
+              <circle cx="200" cy="155" r="6" fill="#4ab3e8" opacity="0.9"/>
+              <circle cx="150" cy="255" r="6" fill="#CC2200" opacity="0.9"/>
+              <!-- Right cell -->
+              <circle cx="400" cy="155" r="6" fill="#CC2200" opacity="0.9"/>
+              <circle cx="450" cy="62"  r="6" fill="#E87722" opacity="0.9"/>
+              <circle cx="500" cy="155" r="6" fill="#4ab3e8" opacity="0.9"/>
+              <circle cx="450" cy="255" r="6" fill="#CC2200" opacity="0.9"/>
+              <!-- Labels -->
+              <text x="80" y="158" text-anchor="end" fill="white" font-size="10" font-weight="700" font-family="Heebo,sans-serif">עולה (חם)</text>
+              <text x="222" y="158" text-anchor="start" fill="#c8d8e8" font-size="10" font-family="Heebo,sans-serif">שוקע (קר)</text>
+              <text x="150" y="46" text-anchor="middle" fill="white" font-size="9" font-family="Heebo,sans-serif">מתפשט</text>
+              <text x="380" y="158" text-anchor="end" fill="white" font-size="10" font-weight="700" font-family="Heebo,sans-serif">עולה (חם)</text>
+              <text x="522" y="158" text-anchor="start" fill="#c8d8e8" font-size="10" font-family="Heebo,sans-serif">שוקע (קר)</text>
+              <text x="450" y="46" text-anchor="middle" fill="white" font-size="9" font-family="Heebo,sans-serif">מתפשט</text>
+              <!-- Plate divergence arrows -->
+              <path d="M 120,25 L 65,25" stroke="white" stroke-width="2.5" fill="none"
+                    marker-end="url(#arr-pres3)"/>
+              <path d="M 178,25 L 233,25" stroke="white" stroke-width="2.5" fill="none"
+                    marker-end="url(#arr-pres3)"/>
+              <path d="M 420,25 L 365,25" stroke="white" stroke-width="2.5" fill="none"
+                    marker-end="url(#arr-pres3)"/>
+              <path d="M 478,25 L 533,25" stroke="white" stroke-width="2.5" fill="none"
+                    marker-end="url(#arr-pres3)"/>
+              <defs>
+                <marker id="arr-pres3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                  <path d="M 0,0 L 0,6 L 7,3 Z" fill="white"/>
+                </marker>
+              </defs>
+              <text x="150" y="14" text-anchor="middle" fill="white" font-size="8" font-weight="700" font-family="Heebo,sans-serif">הלוחות נפרדים</text>
+              <text x="450" y="14" text-anchor="middle" fill="white" font-size="8" font-weight="700" font-family="Heebo,sans-serif">הלוחות נפרדים</text>
+            </svg>
+          </div>
+          <div class="conv-slide-steps">
+            <div class="cs-step">
+              <span class="cs-num">1</span>
+              <p>חומר חם עולה מהגרעין</p>
+            </div>
+            <div class="cs-step">
+              <span class="cs-num">2</span>
+              <p>מתפשט בחלק העליון ודוחף לוחות</p>
+            </div>
+            <div class="cs-step">
+              <span class="cs-num">3</span>
+              <p>מתקרר ושוקע חזרה</p>
+            </div>
+            <div class="cs-step">
+              <span class="cs-num">4</span>
+              <p>המחזור חוזר — הלוחות ממשיכים לנוע</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 4: Boiling Pot ─ -->
+    <div class="slide slide-pot" data-slide="4">
+      <div class="pot-content">
+        <h2 class="s-title">אנלוגיה: סיר רותח</h2>
+        <div class="pot-compare">
+          <div class="pot-col">
+            <div class="pot-emoji">🍲</div>
+            <h3>סיר רותח</h3>
+            <ul class="pot-list">
+              <li>אש מחממת מלמטה</li>
+              <li>מים חמים עולים</li>
+              <li>מתפשטים לצדדים</li>
+              <li>מתקררים ושוקעים</li>
+              <li>מחזור מתמיד</li>
+            </ul>
+          </div>
+          <div class="pot-vs">
+            <span>≈</span>
+          </div>
+          <div class="pot-col">
+            <div class="pot-emoji">🌍</div>
+            <h3>כדור הארץ</h3>
+            <ul class="pot-list">
+              <li>גרעין מחמם מלמטה</li>
+              <li>מעטה חם עולה</li>
+              <li>דוחף לוחות לצדדים</li>
+              <li>מתקרר ושוקע</li>
+              <li>מחזור מיליארדי שנים!</li>
+            </ul>
+          </div>
+        </div>
+        <p class="pres-note">💡 ההבדל היחיד: בסיר — דקות. בכדור הארץ — מיליוני שנים!</p>
+      </div>
+    </div>
+
+    <!-- ─ Slide 5: Speed ─ -->
+    <div class="slide slide-speed3" data-slide="5">
+      <div class="speed3-content">
+        <h2 class="s-title">כמה מהר?</h2>
+        <div class="speed3-hero">
+          <span class="speed3-num">3</span>
+          <div class="speed3-text">
+            <span class="speed3-unit">ס"מ לשנה</span>
+            <span class="speed3-eq">= קצב גידול ציפורן! 💅</span>
+          </div>
+        </div>
+        <div class="speed3-grid">
+          <div class="speed3-item">
+            <span class="s3-icon">💅</span>
+            <strong>ציפורן</strong>
+            <span>~3 ס"מ/שנה</span>
+          </div>
+          <div class="speed3-item">
+            <span class="s3-icon">🌍</span>
+            <strong>לוח ממוצע</strong>
+            <span>2–5 ס"מ/שנה</span>
+          </div>
+          <div class="speed3-item speed3-fast">
+            <span class="s3-icon">🚀</span>
+            <strong>לוח אוסטרליה</strong>
+            <span>7 ס"מ/שנה</span>
+            <span class="s3-badge">המהיר ביותר!</span>
+          </div>
+        </div>
+        <div class="speed3-scale">
+          <h3>על פני 100 מיליון שנה:</h3>
+          <p>3 ס"מ × 100,000,000 = <strong>3,000 ק"מ!</strong></p>
+          <p class="pres-note-small">זה מסביר כיצד יבשות שהיו מחוברות נמצאות כיום אלפי ק"מ זו מזו</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 6: Andes / Nazca Evidence ─ -->
+    <div class="slide slide-andes" data-slide="6">
+      <div class="andes-layout">
+        <div class="andes-text">
+          <h2 class="s-title">ראיה: הרי האנדים</h2>
+          <p class="pres-lead-text">זרמי הסעה מניעים את לוח נזקה מזרחה. הוא שוקע מתחת לדרום אמריקה — ויוצר את <strong>הרי האנדים</strong>!</p>
+          <div class="key-facts">
+            <div class="key-fact">
+              <span class="kf-icon">🔄</span>
+              <p>זרמי הסעה דוחפים לוח נזקה מזרחה ~7 ס"מ/שנה</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">⬇️</span>
+              <p>לוח כבד (אוקייני) שוקע תחת לוח קל (יבשתי) — <strong>סובדוקציה</strong></p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">⛰️</span>
+              <p>הלחץ יוצר את הרי האנדים — הרכס הארוך בעולם!</p>
+            </div>
+            <div class="key-fact">
+              <span class="kf-icon">🌋</span>
+              <p>הסובדוקציה יוצרת גם רעידות אדמה והרי געש</p>
+            </div>
+          </div>
+        </div>
+        <div class="andes-svg-side">
+          <img src="/module3slide7.jpg"
+               alt="ראיה: הרי האנדים — סובדוקציה של לוח נזקה יוצרת את הרי האנדים"
+               style="width:100%; max-width:416px; border-radius:8px; display:block;"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ Slide 7: Summary ─ -->
+    <div class="slide slide-summary" data-slide="7">
+      <h2>סיכום — מה למדנו?</h2>
+      <div class="summary-grid">
+        <div class="sum-item" style="--lc:#CC2200">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>חום הגרעין — המנוע</strong>
+            <span>6,000°C מניע את כל תנועת הלוחות</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#E87722">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>זרמי הסעה במעטה</strong>
+            <span>חומר חם עולה, קר שוקע — מחזור מתמיד</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#FFD700">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>האנלוגיה: סיר רותח</strong>
+            <span>אותו עיקרון — אבל בקנה מידה ענקי</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#4ab3e8">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>קצב: 3 ס"מ לשנה</strong>
+            <span>כמו ציפורן! לאחר 100M שנה = 3,000 ק"מ</span>
+          </div>
+        </div>
+        <div class="sum-item" style="--lc:#8B4513">
+          <span class="sum-dot"></span>
+          <div>
+            <strong>ראיה: הרי האנדים</strong>
+            <span>זרמי הסעה → לוח נזקה → סובדוקציה → אנדים</span>
+          </div>
+        </div>
+      </div>
+      <a href="/quiz/3" class="pres-quiz-btn">לחידון מודול 3 ←</a>
+    </div>
+
+  </div><!-- /pres-stage -->
+
+  <!-- Navigation -->
+  <nav class="pres-nav">
+    <button class="pres-arrow" id="pres3-prev" aria-label="שקופית קודמת">→</button>
+    <div class="pres-dots" id="pres3-dots">
+      <button class="dot-btn3 active" data-target="0" aria-label="שקופית 1"></button>
+      <button class="dot-btn3" data-target="1" aria-label="שקופית 2"></button>
+      <button class="dot-btn3" data-target="2" aria-label="שקופית 3"></button>
+      <button class="dot-btn3" data-target="3" aria-label="שקופית 4"></button>
+      <button class="dot-btn3" data-target="4" aria-label="שקופית 5"></button>
+      <button class="dot-btn3" data-target="5" aria-label="שקופית 6"></button>
+      <button class="dot-btn3" data-target="6" aria-label="שקופית 7"></button>
+      <button class="dot-btn3" data-target="7" aria-label="שקופית 8"></button>
+    </div>
+    <button class="pres-arrow" id="pres3-next" aria-label="שקופית הבאה">←</button>
+  </nav>
+
+</div><!-- /pres-overlay -->
+
+<script>
+  const overlay3   = document.getElementById('m3-pres')!;
+  const openBtn3   = document.getElementById('open-pres3')!;
+  const closeBtn3  = document.getElementById('pres3-close')!;
+  const prevBtn3   = document.getElementById('pres3-prev')!;
+  const nextBtn3   = document.getElementById('pres3-next')!;
+  const counter3   = document.getElementById('pres3-counter')!;
+  const dotBtns3   = document.querySelectorAll('.dot-btn3');
+  const slides3    = document.querySelectorAll<HTMLElement>('#m3-pres .slide');
+  const TOTAL3     = slides3.length;
+  let current3     = 0;
+
+  function goTo3(n: number) {
+    slides3[current3].classList.remove('active');
+    dotBtns3[current3].classList.remove('active');
+    current3 = Math.max(0, Math.min(TOTAL3 - 1, n));
+    slides3[current3].classList.add('active');
+    dotBtns3[current3].classList.add('active');
+    counter3.textContent = `${current3 + 1} / ${TOTAL3}`;
+    (prevBtn3 as HTMLButtonElement).disabled = current3 === 0;
+    (nextBtn3 as HTMLButtonElement).disabled = current3 === TOTAL3 - 1;
+  }
+
+  function open3() {
+    overlay3.hidden = false;
+    document.body.style.overflow = 'hidden';
+    goTo3(0);
+    overlay3.focus();
+  }
+
+  function close3() {
+    overlay3.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  openBtn3.addEventListener('click', open3);
+  closeBtn3.addEventListener('click', close3);
+  prevBtn3.addEventListener('click', () => goTo3(current3 - 1));
+  nextBtn3.addEventListener('click', () => goTo3(current3 + 1));
+
+  dotBtns3.forEach((btn, i) => {
+    btn.addEventListener('click', () => goTo3(i));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (overlay3.hidden) return;
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowDown')  goTo3(current3 + 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp')    goTo3(current3 - 1);
+    if (e.key === 'Escape') close3();
+  });
+
+  // init state
+  (prevBtn3 as HTMLButtonElement).disabled = true;
+</script>
+
+<style>
+/* ── Open button (shared style from other modules — defined here for module 3) ── */
+.pres-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 0.5rem;
+}
+.pres-open-btn:hover { background: #1e4a72; }
+
+/* ── Overlay ── */
+.pres-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #07111c;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.pres-overlay[hidden] { display: none; }
+
+/* ── Close & Counter ── */
+.pres-close {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  background: transparent;
+  border: 1px solid #334;
+  color: var(--color-muted);
+  border-radius: 50%;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s, border-color 0.2s;
+}
+.pres-close:hover { color: white; border-color: white; }
+
+.pres-counter {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* ── Stage ── */
+.pres-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Slides ── */
+.slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 2.5rem 2.5rem 0.5rem;
+  animation: fadeIn3 0.35s ease;
+  overflow-y: auto;
+}
+
+.slide.active { display: flex; }
+
+@keyframes fadeIn3 {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Title Slide ── */
+.slide-title {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.slide-title-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pres-badge {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+}
+
+.slide-title h1 {
+  font-size: clamp(2.64rem, 6.6vw, 4.8rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.pres-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--color-muted);
+}
+
+.pres-hint {
+  font-size: 0.85rem;
+  color: #334;
+  margin-top: 1rem;
+}
+
+.title-conv {
+  width: min(280px, 55vw);
+  opacity: 0.85;
+}
+
+/* ── Shared slide title ── */
+.s-title {
+  font-size: clamp(1.8rem, 3.6vw, 2.64rem);
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Question Slide ── */
+.slide-question {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.question-content {
+  max-width: 680px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.big-question-box {
+  background: rgba(74,179,232,0.08);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.big-q-text {
+  font-size: clamp(1.56rem, 3.6vw, 2.4rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.big-q-sub {
+  color: var(--color-muted);
+  font-size: 1.2rem;
+}
+
+.question-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hint-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 1.14rem;
+  color: var(--color-muted);
+}
+
+.hint-correct {
+  background: rgba(232,119,34,0.1);
+  border: 1px solid var(--color-asthenosphere);
+  color: var(--color-text);
+}
+
+.hint-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+/* ── Heat Slide ── */
+.slide-heat {
+  flex-direction: row;
+  align-items: center;
+  gap: 3rem;
+}
+
+.heat-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+}
+
+.heat-text-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.heat-svg-side {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Convection Slide ── */
+.slide-conv {
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.conv-slide-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.conv-slide-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .conv-slide-content { grid-template-columns: 1fr; }
+}
+
+.conv-slide-svg-wrap {
+  width: 100%;
+}
+
+.conv-slide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 200px;
+}
+
+.cs-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1.08rem;
+  color: var(--color-muted);
+}
+
+.cs-num {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Pot Slide ── */
+.slide-pot {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.pot-content {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pot-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .pot-compare { grid-template-columns: 1fr; }
+}
+
+.pot-col {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.pot-emoji { font-size: 2.5rem; }
+
+.pot-col h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.pot-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: right;
+}
+
+.pot-list li {
+  font-size: 1.06rem;
+  color: var(--color-muted);
+  padding-right: 0.5rem;
+  border-right: 2px solid var(--color-ocean);
+}
+
+.pot-vs {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ── Speed Slide ── */
+.slide-speed3 {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.speed3-content {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.speed3-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.speed3-num {
+  font-size: clamp(3.6rem, 9.6vw, 6rem);
+  font-weight: 900;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.speed3-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.speed3-unit {
+  font-size: clamp(1.32rem, 3vw, 1.8rem);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.speed3-eq {
+  font-size: 1.2rem;
+  color: var(--color-muted);
+}
+
+.speed3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .speed3-grid { grid-template-columns: 1fr; }
+}
+
+.speed3-item {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.speed3-fast {
+  border: 1px solid var(--color-asthenosphere);
+  background: rgba(232,119,34,0.08);
+}
+
+.s3-icon { font-size: 1.8rem; }
+.speed3-item strong { color: var(--color-text); font-size: 1.08rem; }
+.speed3-item span   { color: var(--color-muted); font-size: 1.02rem; }
+
+.s3-badge {
+  display: inline-block;
+  background: var(--color-asthenosphere);
+  color: #1a1a1a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.speed3-scale {
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.speed3-scale h3 {
+  font-size: 1.14rem;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+
+.speed3-scale p {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.speed3-scale strong { color: var(--color-accent); }
+
+.pres-note-small {
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  color: var(--color-muted) !important;
+}
+
+/* ── Andes Slide ── */
+.slide-andes {
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+}
+
+.andes-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.andes-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.andes-svg-side {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Summary Slide ── */
+.slide-summary {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.slide-summary h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.64rem);
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.summary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sum-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  border-right: 3px solid var(--lc, #4ab3e8);
+}
+
+.sum-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lc, #4ab3e8);
+  flex-shrink: 0;
+}
+
+.sum-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.sum-item strong { color: var(--color-text); font-size: 1.16rem; }
+.sum-item span   { color: var(--color-muted); font-size: 1.02rem; }
+
+.pres-quiz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-accent);
+  color: #07111c;
+  border-radius: var(--radius);
+  padding: 0.7rem 1.5rem;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  align-self: flex-start;
+}
+
+.pres-quiz-btn:hover { opacity: 0.85; }
+
+/* ── Shared: key-facts ── */
+.key-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.key-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: clamp(1.06rem, 2.16vw, 1.26rem);
+  color: var(--color-muted);
+}
+
+.kf-icon { font-size: 1.3rem; flex-shrink: 0; }
+.key-fact strong { color: var(--color-text); }
+
+/* ── Shared: pres-lead-text, pres-note ── */
+.pres-lead-text {
+  font-size: clamp(1.14rem, 2.4vw, 1.38rem);
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.pres-note {
+  font-size: 1.08rem;
+  color: var(--color-muted);
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+/* ── Shared: pres-stats ── */
+.pres-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pres-stat {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pres-stat span   { color: var(--color-muted); }
+.pres-stat strong { color: var(--color-text); }
+
+/* ── Navigation ── */
+.pres-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0.85rem 2rem;
+  background: rgba(7,17,28,0.6);
+  border-top: 1px solid #1a2535;
+}
+
+.pres-arrow {
+  background: transparent;
+  border: 1px solid #334;
+  color: var(--color-muted);
+  border-radius: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.pres-arrow:hover:not(:disabled) { color: white; border-color: white; }
+.pres-arrow:disabled { opacity: 0.3; cursor: default; }
+
+.pres-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.dot-btn3 {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #334;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.dot-btn3.active {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+</style>

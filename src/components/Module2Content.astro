@@ -1,0 +1,607 @@
+---
+// Module 2 — הלוחות הטקטוניים (Tectonic Plates)
+---
+
+<div class="m2">
+
+  <!-- ── Intro ── -->
+  <p class="m2-lead">
+    הליתוספרה — הקליפה הקשיחה של כדור הארץ — אינה רצועה אחת שלמה, אלא נשברת לחתיכות גדולות הנקראות <strong>לוחות טקטוניים</strong>.
+    החום האדיר מתוך כדור הארץ יוצר זרמי הסעה באסתנוספרה, שמניעים את הלוחות לאט אך בעקביות.
+    הלוחות "שוחים" על האסתנוספרה הגמישה — כמו קרחונים על פני הים — ותנועתם מעצבת את פני כדור הארץ.
+  </p>
+
+  <!-- ── Explorer ── -->
+  <div class="m2-explorer">
+
+    <!-- Map image with clickable overlays -->
+    <div class="m2-img-wrap">
+      <img src="/mapformudule2.jpg" alt="מפת הלוחות הטקטוניים" class="m2-map-img" />
+
+      <!--
+        Transparent hotspot buttons positioned over each plate region.
+        Positions are % (left / top) of the image container.
+        Width/height cover the approximate plate area.
+      -->
+      <button class="plate-btn" data-plate="pacific"
+        style="left:7%;  top:43%; width:14%; height:30%"
+        aria-label="לוח האוקיינוס השקט"></button>
+
+      <button class="plate-btn" data-plate="north-american"
+        style="left:20%; top:30%; width:16%; height:26%"
+        aria-label="לוח אמריקה הצפונית"></button>
+
+      <button class="plate-btn" data-plate="south-american"
+        style="left:22%; top:60%; width:14%; height:20%"
+        aria-label="לוח אמריקה הדרומית"></button>
+
+      <button class="plate-btn" data-plate="nazca"
+        style="left:20%; top:70%; width:8%;  height:12%"
+        aria-label="לוח נזקה"></button>
+
+      <button class="plate-btn" data-plate="antarctic"
+        style="left:40%; top:83%; width:50%; height:13%"
+        aria-label="לוח אנטארקטיקה"></button>
+
+      <button class="plate-btn" data-plate="eurasian"
+        style="left:50%; top:22%; width:30%; height:28%"
+        aria-label="לוח אירופה-אסיה"></button>
+
+      <button class="plate-btn" data-plate="african"
+        style="left:43%; top:55%; width:17%; height:26%"
+        aria-label="לוח אפריקה"></button>
+
+      <button class="plate-btn" data-plate="arabian"
+        style="left:57%; top:46%; width:7%;  height:12%"
+        aria-label="לוח ערב"></button>
+
+      <button class="plate-btn" data-plate="australian"
+        style="left:67%; top:52%; width:22%; height:28%"
+        aria-label="לוח אוסטרליה"></button>
+
+      <button class="plate-btn" data-plate="pacific"
+        style="left:86%; top:42%; width:12%; height:30%"
+        aria-label="לוח האוקיינוס השקט (מזרח)"></button>
+
+      <div class="m2-map-hint">לחצו על לוח למידע</div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="m2-info-panel" id="plate-info-panel">
+
+      <div class="plate-hint" id="plate-hint">
+        <p>🗺️ לחצו על לוח בתרשים</p>
+        <p>גלו פרטים על כל לוח טקטוני</p>
+      </div>
+
+      <!-- pacific -->
+      <div class="plate-card" id="card-pacific" hidden>
+        <div class="card-header" style="--pc:#0a3a6a">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח האוקיינוס השקט</h3>
+            <span class="card-eng">Pacific Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">103 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">5–10 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">צפון-מערב</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">אוקייני</span></div>
+        </div>
+        <p class="card-fact">🌊 הלוח הגדול בעולם — גדול מכל היבשות יחד!</p>
+      </div>
+
+      <!-- north-american -->
+      <div class="plate-card" id="card-north-american" hidden>
+        <div class="card-header" style="--pc:#1a4a2a">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח אמריקה הצפונית</h3>
+            <span class="card-eng">North American Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">76 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">2.3 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">מערב</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">🏔️ הלוח כולל את צפון אמריקה ורצפת צפון האוקיינוס האטלנטי.</p>
+      </div>
+
+      <!-- south-american -->
+      <div class="plate-card" id="card-south-american" hidden>
+        <div class="card-header" style="--pc:#5a3a00">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח אמריקה הדרומית</h3>
+            <span class="card-eng">South American Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">44 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">2.9 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">מערב</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">⛰️ לוח נזקה שוקע מתחת ללוח זה ויוצר את הרי האנדים!</p>
+      </div>
+
+      <!-- eurasian -->
+      <div class="plate-card" id="card-eurasian" hidden>
+        <div class="card-header" style="--pc:#3a1a5a">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח אירופה-אסיה</h3>
+            <span class="card-eng">Eurasian Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">68 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">2.1 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">צפון-מזרח</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">🏔️ התנגשות הלוח ההינדי-אוסטרלי עם הלוח האירו-אסייתי יצרה את הרי ההימלאיה!</p>
+      </div>
+
+      <!-- african -->
+      <div class="plate-card" id="card-african" hidden>
+        <div class="card-header" style="--pc:#5a2a00">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח אפריקה</h3>
+            <span class="card-eng">African Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">61 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">2.15 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">צפון-מזרח</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">🌍 אפריקה ממשיכה להתפצל — הבקע המזרח-אפריקאי יהפוך לאוקיינוס חדש!</p>
+      </div>
+
+      <!-- arabian -->
+      <div class="plate-card" id="card-arabian" hidden>
+        <div class="card-header" style="--pc:#9a4a10">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח ערב</h3>
+            <span class="card-eng">Arabian Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">5 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">2–3 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">צפון-מזרח</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">🇮🇱 תנועת לוח ערב יוצרת את שבר ים המלח — הסיבה לרעידות האדמה בישראל!</p>
+      </div>
+
+      <!-- australian -->
+      <div class="plate-card" id="card-australian" hidden>
+        <div class="card-header" style="--pc:#005a5a">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח אוסטרליה</h3>
+            <span class="card-eng">Australian Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">47 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">7 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">צפון (המהיר ביותר!)</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">🦘 הלוח הנע המהיר ביותר — אוסטרליה זזה 7 ס"מ צפונה מדי שנה!</p>
+      </div>
+
+      <!-- antarctic -->
+      <div class="plate-card" id="card-antarctic" hidden>
+        <div class="card-header" style="--pc:#1a3a4a">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח אנטארקטיקה</h3>
+            <span class="card-eng">Antarctic Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">61 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">נע לאט מאוד</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">מעורב</span></div>
+        </div>
+        <p class="card-fact">🧊 הלוח הדרומי ביותר — מתחתיו יבשת אנטארקטיקה המכוסה קרח.</p>
+      </div>
+
+      <!-- nazca -->
+      <div class="plate-card" id="card-nazca" hidden>
+        <div class="card-header" style="--pc:#0a2a5a">
+          <span class="card-dot"></span>
+          <div>
+            <h3>לוח נזקה</h3>
+            <span class="card-eng">Nazca Plate</span>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div class="stat-item"><span class="stat-label">שטח</span><span class="stat-val">15.6 מיליון קמ"ר</span></div>
+          <div class="stat-item"><span class="stat-label">מהירות</span><span class="stat-val">7 ס"מ/שנה</span></div>
+          <div class="stat-item"><span class="stat-label">כיוון</span><span class="stat-val">מזרח</span></div>
+          <div class="stat-item"><span class="stat-label">סוג</span><span class="stat-val">אוקייני</span></div>
+        </div>
+        <p class="card-fact">⛰️ לוח נזקה שוקע מתחת לאמריקה הדרומית ויוצר את הרי האנדים!</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Key Concept Box ── -->
+  <div class="m2-concept-box">
+    <h2 class="concept-title">למה הליתוספרה נשברת ללוחות?</h2>
+    <p class="concept-body">
+      החום הפנימי של כדור הארץ יוצר <strong>זרמי הסעה</strong> באסתנוספרה — חומר חם עולה, מתקרר ויורד בחזרה, בדומה לתנועה בסיר מרק רותח.
+      זרמים אלה מפעילים כוחות עצומים על הליתוספרה הקשיחה שמעליהם, וסדקים אותה לחתיכות — <strong>הלוחות הטקטוניים</strong>.
+      כל לוח נע על האסתנוספרה כמו פאזל ענקי שחתיכותיו נמצאות בתנועה מתמדת.
+    </p>
+    <div class="concept-visual">
+      <div class="cv-arrow">↑ חומר חם עולה</div>
+      <div class="cv-plates">
+        <span class="cv-plate">לוח A</span>
+        <span class="cv-rift">↔ בקע</span>
+        <span class="cv-plate">לוח B</span>
+      </div>
+      <div class="cv-arrow">↓ חומר קר יורד</div>
+    </div>
+    <p class="concept-note">
+      💡 הלוחות נעים בקצב של 2–10 ס"מ לשנה — בערך כמה שציפורנייך גדלות. אבל על פני מיליוני שנים — זו תנועה אדירה!
+    </p>
+  </div>
+
+  <!-- ── גלה בעצמך ── -->
+  <div class="m2-discover">
+    <h2 class="discover-title">🔍 גלה בעצמך</h2>
+    <p class="discover-subtitle">לחצו על השאלה כדי לגלות את התשובה</p>
+
+    <div class="discover-questions">
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">א</span>
+          <span>איזה לוח הוא הגדול ביותר?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            <strong>לוח האוקיינוס השקט</strong> הוא הגדול ביותר בעולם — שטחו 103 מיליון קמ"ר, גדול מכל היבשות יחד!
+            הוא אוקייני בעיקרו ונע לכיוון צפון-מערב בקצב של 5–10 ס"מ לשנה.
+          </p>
+        </div>
+      </details>
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">ב</span>
+          <span>מה קורה כאשר לוח ערב נע לכיוון צפון-מזרח?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            לוח ערב נע לכיוון צפון-מזרח ביחס ללוח אפריקה, ויוצר <strong>שבר ים המלח</strong> (הבקע הסורי-אפריקאי).
+            שבר זה הוא הגבול בין שני הלוחות וממנו נובעות רעידות האדמה באזור ישראל, הירדן וסביבתם.
+          </p>
+        </div>
+      </details>
+
+      <details class="discover-item">
+        <summary>
+          <span class="q-num">ג</span>
+          <span>כמה מהר הלוחות זזים?</span>
+          <span class="q-arrow">▼</span>
+        </summary>
+        <div class="discover-answer">
+          <p>
+            הלוחות זזים בקצב של <strong>2 עד 10 ס"מ לשנה</strong> — בערך כמה שציפורנייך גדלות!
+            הלוח המהיר ביותר הוא לוח אוסטרליה (~7 ס"מ/שנה), והאיטי ביותר הוא לוח אנטארקטיקה.
+            על פני 100 מיליון שנה, תנועה של 5 ס"מ/שנה פירושה נסיעה של 5,000 ק"מ!
+          </p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Interactivity ── -->
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.plate-btn');
+  const hint = document.getElementById('plate-hint')!;
+
+  function selectPlate(plateId: string) {
+    hint.hidden = true;
+    document.querySelectorAll('.plate-card').forEach(c => ((c as HTMLElement).hidden = true));
+    const card = document.getElementById(`card-${plateId}`);
+    if (card) (card as HTMLElement).hidden = false;
+
+    btns.forEach(b => b.classList.toggle('active', b.dataset.plate === plateId));
+  }
+
+  btns.forEach(b => {
+    b.addEventListener('click', () => selectPlate(b.dataset.plate!));
+  });
+</script>
+
+<style>
+/* ── Module 2 Wrapper ── */
+.m2 {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.m2-lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+/* ── Explorer Layout ── */
+.m2-explorer {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .m2-explorer { grid-template-columns: 1fr; }
+}
+
+/* ── Map image with overlays ── */
+.m2-img-wrap {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.m2-map-img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-ocean);
+}
+
+/* Transparent hotspot buttons */
+.plate-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transform: translate(-50%, -50%);
+  transition: background 0.2s, box-shadow 0.2s;
+  padding: 0;
+}
+
+.plate-btn:hover {
+  background: rgba(74, 179, 232, 0.18);
+  box-shadow: 0 0 0 2px rgba(74, 179, 232, 0.5);
+}
+
+.plate-btn.active {
+  background: rgba(74, 179, 232, 0.28);
+  box-shadow: 0 0 0 2px #4ab3e8;
+}
+
+.m2-map-hint {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Info Panel ── */
+.m2-info-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-height: 280px;
+}
+
+.plate-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 240px;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.plate-hint p:first-child { font-size: 1.2rem; font-weight: 700; }
+
+.plate-card { display: flex; flex-direction: column; gap: 0.9rem; }
+.plate-card[hidden] { display: none; }
+.plate-hint[hidden] { display: none; }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.card-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pc, #888);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.card-header h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.card-eng { font-size: 0.8rem; color: var(--color-muted); }
+
+.card-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.stat-item {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.stat-label { color: var(--color-muted); }
+.stat-val   { font-weight: 700; color: var(--color-text); }
+
+.card-fact {
+  background: rgba(255,255,255,0.04);
+  border-right: 3px solid var(--color-accent);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ── Key Concept Box ── */
+.m2-concept-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.concept-title { font-size: 1.25rem; font-weight: 800; color: var(--color-accent); }
+
+.concept-body { font-size: 0.97rem; line-height: 1.7; color: var(--color-muted); }
+.concept-body strong { color: var(--color-text); }
+
+.concept-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius);
+}
+
+.cv-arrow { font-size: 0.85rem; color: var(--color-asthenosphere); font-weight: 600; }
+.cv-plates { display: flex; align-items: center; gap: 1rem; }
+
+.cv-plate {
+  background: rgba(139,69,19,0.3);
+  border: 1px solid #8B4513;
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.cv-rift { color: var(--color-magma); font-size: 1rem; font-weight: 700; }
+
+.concept-note {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  background: rgba(74,179,232,0.07);
+  border: 1px solid rgba(74,179,232,0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+
+/* ── גלה בעצמך ── */
+.m2-discover {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.discover-title { font-size: 1.3rem; font-weight: 900; color: var(--color-accent); margin-bottom: 0.25rem; }
+.discover-subtitle { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+.discover-questions { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.discover-item {
+  border: 1px solid var(--color-ocean);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.discover-item:hover { border-color: var(--color-accent); }
+.discover-item[open]  { border-color: var(--color-accent); }
+
+.discover-item summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.97rem;
+  user-select: none;
+}
+
+.discover-item summary::-webkit-details-marker { display: none; }
+
+.q-num {
+  background: var(--color-ocean);
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.q-arrow {
+  margin-right: auto;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  transition: transform 0.25s;
+}
+
+.discover-item[open] .q-arrow { transform: rotate(180deg); }
+
+.discover-answer {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--color-ocean);
+}
+
+.discover-answer p { font-size: 0.95rem; line-height: 1.7; color: var(--color-muted); }
+.discover-answer strong { color: var(--color-text); }
+</style>
